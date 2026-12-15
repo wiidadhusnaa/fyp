@@ -1,0 +1,897 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Incident Verification | SafeZone</title>
+
+    <link rel="stylesheet" href="verification.css">
+    <style>html { visibility: hidden; }</style>
+    <script type="module" src="auth-guard.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="verification.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div class="brand-text">
+                <h1>SafeZone</h1>
+                <p>Emergency Operations Centre</p>
+            </div>
+        </div>
+
+        <div class="workspace-card">
+            <div class="workspace-title">
+                <span class="online-dot"></span>
+                <span>Demo workspace</span>
+            </div>
+
+            <p>Shah Alam, Selangor</p>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <a href="dashboard.html" class="nav-item" title="Overview">
+                <i class="fa-solid fa-table-cells-large"></i>
+                <span>Overview</span>
+            </a>
+
+            <p class="nav-heading">EMERGENCY OPERATIONS</p>
+
+            <a href="map.html" class="nav-item" title="Live Master Map">
+                <i class="fa-regular fa-map"></i>
+                <span>Live Master Map</span>
+            </a>
+
+            <a href="verification.html"
+               class="nav-item active"
+               aria-current="page"
+               title="Incident Verification">
+
+                <i class="fa-solid fa-clipboard-check"></i>
+
+                <span>Incident Verification</span>
+
+                <span class="nav-count" id="sidebarPending">7</span>
+            </a>
+
+            <a href="dispatch.html" class="nav-item" title="Rescue Dispatch">
+                <i class="fa-solid fa-truck-medical"></i>
+                <span>Rescue Dispatch</span>
+                <span class="nav-count" id="sidebarDispatch">4</span>
+            </a>
+
+            <a href="alerts.html" class="nav-item" title="Emergency Broadcast">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>Emergency Broadcast</span>
+            </a>
+
+            <a href="pps.html" class="nav-item" title="PPS & Staff Monitor">
+                <i class="fa-solid fa-house-chimney-user"></i>
+                <span>PPS &amp; Staff Monitor</span>
+            </a>
+
+            <p class="nav-heading">ADMINISTRATION</p>
+
+            <a href="analytics.html" class="nav-item" title="Analytics & Reports">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Analytics &amp; Reports</span>
+            </a>
+
+            <a href="audit.html" class="nav-item" title="System Audit Logs">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>System Audit Logs</span>
+            </a>
+
+            <a href="users.html" class="nav-item" title="Users & Access">
+                <i class="fa-solid fa-user-shield"></i>
+                <span>Users &amp; Access</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <button class="collapse-btn" id="collapseSidebar"
+                aria-label="Toggle sidebar" aria-expanded="true">
+
+            <i class="fa-solid fa-angles-left"></i>
+            <span>Collapse sidebar</span>
+
+        </button>
+
+        <button class="profile-card" id="profileButton">
+
+            <div class="avatar">SA</div>
+
+            <div class="profile-info">
+                <strong>Administrator</strong>
+                <small>Super Admin</small>
+            </div>
+
+            <i class="fa-solid fa-chevron-down profile-chevron"></i>
+
+        </button>
+
+        <div class="profile-menu" id="profileMenu" hidden>
+
+            <p>Administrator</p>
+            <small>Super Admin · Demo account</small>
+
+            <button id="profileDetails">
+                <i class="fa-regular fa-user"></i>
+                Account information
+            </button>
+
+            <button id="profileLock">
+                <i class="fa-solid fa-lock"></i>
+                Lock workspace
+            </button>
+
+            <button id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN WORKSPACE
+    ========================================== -->
+
+    <main class="workspace">
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                EOC / Incident Verification
+            </div>
+
+            <span class="demo-badge">
+                DEMO • Firebase not connected
+            </span>
+
+            <span class="clock-badge" id="currentTime">
+                --:-- MYT
+            </span>
+
+            <button class="header-btn" id="globalSearch">
+                Search
+            </button>
+
+            <button class="header-btn" id="lockButton">
+                Lock
+            </button>
+
+        </header>
+
+
+        <div class="main-content">
+
+            <!-- PAGE HEADING -->
+
+            <section class="page-heading">
+
+                <h2>Incident Verification</h2>
+
+                <p>
+                    Review incoming reports, assess urgency
+                    and coordinate response.
+                </p>
+
+            </section>
+
+
+            <!-- =====================================
+                 OPERATIONAL SUMMARY
+            ====================================== -->
+
+            <section class="summary-grid">
+
+                <button class="summary-card" id="pendingCard">
+
+                    <span>Pending review</span>
+                    <strong class="text-warning" id="pendingCount">07</strong>
+
+                </button>
+
+                <button class="summary-card" id="criticalCard">
+
+                    <span>Critical SOS</span>
+                    <strong class="text-danger" id="criticalCount">03</strong>
+
+                </button>
+
+                <button class="summary-card" id="verifiedCard">
+
+                    <span>Verified today</span>
+                    <strong class="text-success" id="verifiedCount">15</strong>
+
+                </button>
+
+                <button class="summary-card" id="unassignedCard">
+
+                    <span>Unassigned incidents</span>
+                    <strong class="text-primary" id="unassignedCount">04</strong>
+
+                </button>
+
+            </section>
+
+
+            <!-- =====================================
+                 MASTER DETAIL WORKSPACE
+            ====================================== -->
+
+            <section class="verification-layout">
+
+                <!-- LEFT: INCOMING REPORTS -->
+
+                <section class="panel queue-panel" id="queuePanel">
+
+                    <h3>Incoming reports</h3>
+
+                    <div class="queue-toolbar">
+
+                        <span id="queueSubtitle">
+                            Priority first · 4 shown
+                        </span>
+
+                        <button class="btn btn-secondary"
+                                id="filterToggle"
+                                aria-expanded="false">
+
+                            Filters
+
+                        </button>
+
+                    </div>
+
+                    <!-- EXPANDABLE FILTERS -->
+
+                    <div class="filter-panel" id="filterPanel" hidden>
+
+                        <label for="priorityFilter">Priority</label>
+
+                        <select id="priorityFilter">
+                            <option value="All">All priorities</option>
+                            <option value="Critical">Critical</option>
+                            <option value="High">High</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="Low">Low</option>
+                        </select>
+
+                        <label for="typeFilter">Report type</label>
+
+                        <select id="typeFilter">
+                            <option value="All">All report types</option>
+                            <option value="SOS">Citizen SOS</option>
+                            <option value="Report">Field report</option>
+                        </select>
+
+                        <label for="sortFilter">Sort by</label>
+
+                        <select id="sortFilter">
+                            <option value="priority">Priority first</option>
+                            <option value="newest">Newest first</option>
+                            <option value="oldest">Oldest first</option>
+                        </select>
+
+                        <button class="btn btn-secondary" id="resetFilters">
+                            Reset filters
+                        </button>
+
+                    </div>
+
+
+                    <!-- SEARCH -->
+
+                    <div class="search-box">
+
+                        <input type="search"
+                               id="reportSearch"
+                               placeholder="Search report ID or location"
+                               aria-label="Search report ID or location">
+
+                    </div>
+
+
+                    <!-- STATUS TABS -->
+
+                    <div class="status-tabs" id="statusTabs">
+
+                        <button class="tab active" data-status="Pending"
+                                id="pendingTab">
+                            Pending 7
+                        </button>
+
+                        <button class="tab" data-status="Verified">
+                            Verified
+                        </button>
+
+                        <button class="tab" data-status="All">
+                            All reports
+                        </button>
+
+                    </div>
+
+
+                    <!-- REPORT QUEUE -->
+
+                    <div class="report-list" id="reportList">
+
+                        <!-- Reports generated by JavaScript -->
+
+                    </div>
+
+
+                    <!-- QUEUE FOOTER -->
+
+                    <div class="queue-footer">
+
+                        <button class="btn btn-secondary" id="historyFilter">
+                            Rejected / history
+                        </button>
+
+                        <span id="reportCount">4 of 24 reports</span>
+
+                    </div>
+
+                    <button class="load-more" id="loadMoreButton">
+                        Show more reports
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                </section>
+
+
+                <!-- RIGHT: SELECTED REPORT DETAILS -->
+
+                <section class="panel detail-panel" id="detailPanel">
+
+                    <div id="emptyDetail" class="empty-state" hidden>
+
+                        <i class="fa-regular fa-clipboard"></i>
+                        <h3>No report selected</h3>
+
+                        <p>Select an incoming report to review its details.</p>
+
+                    </div>
+
+
+                    <div id="reportContent">
+
+                        <!-- REPORT HEADER -->
+
+                        <div class="detail-reference" id="detailReference">
+                            REPORT DETAILS / SOS-024
+                        </div>
+
+                        <div class="report-heading">
+
+                            <div>
+
+                                <h2 id="detailTitle">Citizen SOS</h2>
+
+                                <p id="detailSubtitle">
+                                    Kg. Sungai Rasau · Submitted 4 min ago
+                                </p>
+
+                            </div>
+
+                            <span class="priority-badge critical"
+                                  id="detailPriority">
+                                CRITICAL
+                            </span>
+
+                        </div>
+
+
+                        <!-- INCIDENT SUMMARY -->
+
+                        <div class="incident-summary">
+
+                            <div class="info-item">
+                                <span>People affected</span>
+                                <strong id="detailPeople">4 people</strong>
+                            </div>
+
+                            <div class="info-item">
+                                <span>Verification</span>
+
+                                <strong class="text-warning" id="detailStatus">
+                                    Pending
+                                </strong>
+                            </div>
+
+                            <div class="info-item">
+                                <span>Rescue team</span>
+
+                                <strong class="text-danger" id="detailTeam">
+                                    Unassigned
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <div class="section-divider"></div>
+
+
+                        <!-- INCIDENT DESCRIPTION -->
+
+                        <section class="description-section">
+
+                            <h3>Incident description</h3>
+
+                            <p id="detailDescription">
+
+                                Four people reportedly stranded and
+                                requesting evacuation assistance.
+
+                            </p>
+
+                        </section>
+
+
+                        <!-- EVIDENCE AND LOCATION -->
+
+                        <div class="evidence-location-grid">
+
+                            <section class="evidence-section">
+
+                                <h3>Supporting evidence</h3>
+
+                                <button class="evidence-preview"
+                                        id="evidenceButton">
+
+                                    <span id="evidenceLabel">
+                                        No media loaded in demo
+                                    </span>
+
+                                    <small>
+                                        Open attachments when available
+                                    </small>
+
+                                </button>
+
+                                <p class="helper-text">
+                                    Missing media does not invalidate an SOS.
+                                </p>
+
+                            </section>
+
+
+                            <section class="location-section">
+
+                                <h3>Location</h3>
+
+                                <div class="location-preview"
+                                     role="img"
+                                     aria-label="Illustrative demo location map">
+
+                                    <div class="map-park"></div>
+                                    <div class="map-river"></div>
+                                    <div class="map-road-horizontal"></div>
+                                    <div class="map-road-vertical"></div>
+
+                                    <span class="map-marker"></span>
+
+                                    <span class="map-location-label"
+                                          id="mapLocation">
+                                        Kg. Sungai Rasau
+                                    </span>
+
+                                    <a href="map.html"
+                                       class="map-link"
+                                       id="viewMapLink">
+
+                                        View on master map
+
+                                    </a>
+
+                                </div>
+
+                                <p class="helper-text">
+                                    GPS accuracy unverified · Demo location
+                                </p>
+
+                            </section>
+
+                        </div>
+
+
+                        <!-- REPORTER INFORMATION -->
+
+                        <div class="reporter-information">
+
+                            <div class="info-item">
+
+                                <span>Reported by</span>
+
+                                <strong id="detailReporter">
+                                    Public user · Mobile SOS
+                                </strong>
+
+                            </div>
+
+                            <div class="info-item">
+
+                                <span>Contact</span>
+
+                                <strong id="detailContact">
+                                    01X-XXX XXXX
+                                </strong>
+
+                            </div>
+
+                            <button class="btn btn-secondary"
+                                    id="contactReporter">
+
+                                Contact reporter
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="section-divider"></div>
+
+
+                        <!-- =================================
+                             ASSESSMENT AND RESPONSE
+                        ================================== -->
+
+                        <section class="assessment-section">
+
+                            <div class="assessment-heading">
+
+                                <h3>Assessment &amp; response</h3>
+
+                                <button class="text-button"
+                                        id="duplicateCheck">
+
+                                    · Possible duplicate check
+
+                                </button>
+
+                            </div>
+
+
+                            <div class="assessment-fields">
+
+                                <div class="form-field">
+
+                                    <label for="assessmentPriority">
+                                        Priority
+                                    </label>
+
+                                    <select id="assessmentPriority">
+
+                                        <option value="Critical">Critical</option>
+                                        <option value="High">High</option>
+                                        <option value="Moderate">Moderate</option>
+                                        <option value="Low">Low</option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="responseRequired">
+                                        Response required
+                                    </label>
+
+                                    <select id="responseRequired">
+
+                                        <option value="Immediate rescue">
+                                            Immediate rescue
+                                        </option>
+
+                                        <option value="Evacuation assistance">
+                                            Evacuation assistance
+                                        </option>
+
+                                        <option value="Medical assistance">
+                                            Medical assistance
+                                        </option>
+
+                                        <option value="Road inspection">
+                                            Road inspection
+                                        </option>
+
+                                        <option value="Monitor situation">
+                                            Monitor situation
+                                        </option>
+
+                                        <option value="No dispatch required">
+                                            No dispatch required
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="rescueTeam">
+                                        Rescue team
+                                    </label>
+
+                                    <select id="rescueTeam">
+
+                                        <option value="">
+                                            Select available team
+                                        </option>
+
+                                        <option value="Team Alpha">
+                                            Team Alpha
+                                        </option>
+
+                                        <option value="Team Bravo">
+                                            Team Bravo
+                                        </option>
+
+                                        <option value="Team Charlie" disabled>
+                                            Team Charlie — Busy
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <p class="helper-text team-helper">
+                                Team Alpha / Bravo available (demo) ·
+                                verify capabilities before dispatch
+                            </p>
+
+
+                            <!-- ADMINISTRATOR NOTES -->
+
+                            <textarea id="verificationNotes"
+                                      rows="2"
+                                      aria-label="Administrator notes"
+                                      placeholder="Administrator notes (optional) — findings or rescue instructions"></textarea>
+
+
+                            <!-- PRIMARY ACTIONS -->
+
+                            <div class="verification-actions">
+
+                                <button class="btn btn-primary"
+                                        id="verifyDispatch">
+
+                                    Verify &amp; dispatch
+
+                                </button>
+
+                                <button class="btn btn-secondary"
+                                        id="verifyOnly">
+
+                                    Verify only
+
+                                </button>
+
+                                <button class="btn btn-secondary"
+                                        id="contactAction">
+
+                                    Contact reporter
+
+                                </button>
+
+                                <button class="btn btn-danger"
+                                        id="rejectReport">
+
+                                    Reject with reason
+
+                                </button>
+
+                            </div>
+
+
+                            <!-- SECONDARY ACTIONS -->
+
+                            <div class="secondary-actions">
+
+                                <button class="text-button urgent-action"
+                                        id="urgentDispatch">
+
+                                    Urgent dispatch before verification
+
+                                </button>
+
+                                <button class="text-button"
+                                        id="activityHistory">
+
+                                    Activity history
+
+                                </button>
+
+                                <button class="text-button"
+                                        id="moreActions">
+
+                                    More actions
+
+                                </button>
+
+                            </div>
+
+                            <p class="helper-text">
+
+                                Urgent escalation requires a recorded reason.
+                                No live dispatch in demo.
+
+                            </p>
+
+                        </section>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- DEMONSTRATION NOTICE -->
+
+            <p class="demo-notice">
+
+                Demonstration data · Firebase not connected ·
+                Decisions and rejection reasons recorded in audit history
+
+            </p>
+
+
+            <!-- =====================================
+                 MOBILE REPORT INTAKE
+            ====================================== -->
+
+            <section class="panel mobile-intake">
+
+                <h2>Mobile report intake</h2>
+
+                <p>Six categories • separate SOS requests</p>
+
+                <p>
+                    Flooded area | Flooded road | Rising water |
+                    Blocked road | Stranded people | Other hazard
+                </p>
+
+                <p>
+                    Adaptive observations: water level, trend, accessibility,
+                    source, cause, affected people or hazard type.
+                </p>
+
+                <p>
+                    Observation time, location, optional photos and notes;
+                    missing evidence does not prevent SOS assistance.
+                </p>
+
+                <p>
+                    Verification decisions are intended to appear in
+                    Public / Personal records after backend integration.
+                </p>
+
+                <div class="intake-actions">
+
+                    <a href="dispatch.html" class="btn btn-primary">
+                        Open rescue dispatch
+                    </a>
+
+                    <a href="map.html" class="btn btn-primary">
+                        Review location
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================
+     REUSABLE DIALOG
+========================================== -->
+
+<dialog class="modal" id="modal">
+
+    <div class="modal-header">
+
+        <h2 id="modalTitle">Confirmation</h2>
+
+        <button class="close-modal"
+                id="closeModal"
+                aria-label="Close dialog">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <div class="modal-body" id="modalBody"></div>
+
+    <div class="modal-footer" id="modalFooter"></div>
+
+</dialog>
+
+
+<!-- TOAST NOTIFICATION -->
+
+<div class="toast-container"
+     id="toastContainer"
+     role="status"
+     aria-live="polite">
+</div>
+
+
+<!-- DEMO LOCK SCREEN -->
+
+<dialog class="lock-screen" id="lockScreen">
+
+    <div class="lock-content">
+
+        <div class="lock-icon">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <h2>Workspace locked</h2>
+
+        <p>SafeZone Emergency Operations Centre</p>
+
+        <p class="helper-text">
+            Demonstration lock only — not secure authentication.
+        </p>
+
+        <button class="btn btn-primary" id="unlockButton">
+            Resume demo workspace
+        </button>
+
+        <a href="index.html">Return to sign in</a>
+
+    </div>
+
+</dialog>
+
+</body>
+</html>

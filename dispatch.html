@@ -1,0 +1,949 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Rescue Dispatch | SafeZone</title>
+
+    <link rel="stylesheet" href="dispatch.css">
+    <style>html { visibility: hidden; }</style>
+    <script type="module" src="auth-guard.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="dispatch.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div class="brand-text">
+                <h1>SafeZone</h1>
+                <p>Emergency Operations Centre</p>
+            </div>
+
+        </div>
+
+        <div class="workspace-card">
+
+            <div class="workspace-title">
+                <span class="online-dot"></span>
+                <span>Demo workspace</span>
+            </div>
+
+            <p>Shah Alam, Selangor</p>
+
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <a href="dashboard.html" class="nav-item"
+               title="Overview">
+
+                <i class="fa-solid fa-table-cells-large"></i>
+                <span>Overview</span>
+
+            </a>
+
+            <p class="nav-heading">EMERGENCY OPERATIONS</p>
+
+            <a href="map.html" class="nav-item"
+               title="Live Master Map">
+
+                <i class="fa-regular fa-map"></i>
+                <span>Live Master Map</span>
+
+            </a>
+
+            <a href="verification.html" class="nav-item"
+               title="Incident Verification">
+
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Incident Verification</span>
+                <span class="nav-count" id="sidebarPending">7</span>
+
+            </a>
+
+            <a href="dispatch.html"
+               class="nav-item active"
+               aria-current="page"
+               title="Rescue Dispatch">
+
+                <i class="fa-solid fa-truck-medical"></i>
+                <span>Rescue Dispatch</span>
+                <span class="nav-count" id="sidebarDispatch">4</span>
+
+            </a>
+
+            <a href="alerts.html" class="nav-item"
+               title="Emergency Broadcast">
+
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>Emergency Broadcast</span>
+
+            </a>
+
+            <a href="pps.html" class="nav-item"
+               title="PPS & Staff Monitor">
+
+                <i class="fa-solid fa-house-chimney-user"></i>
+                <span>PPS &amp; Staff Monitor</span>
+
+            </a>
+
+            <p class="nav-heading">ADMINISTRATION</p>
+
+            <a href="analytics.html" class="nav-item"
+               title="Analytics & Reports">
+
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Analytics &amp; Reports</span>
+
+            </a>
+
+            <a href="audit.html" class="nav-item"
+               title="System Audit Logs">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>System Audit Logs</span>
+
+            </a>
+
+            <a href="users.html" class="nav-item"
+               title="Users & Access">
+
+                <i class="fa-solid fa-user-shield"></i>
+                <span>Users &amp; Access</span>
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <button class="collapse-btn"
+                id="collapseSidebar"
+                aria-label="Toggle sidebar"
+                aria-expanded="true">
+
+            <i class="fa-solid fa-angles-left"></i>
+            <span>Collapse sidebar</span>
+
+        </button>
+
+        <button class="profile-card" id="profileButton">
+
+            <div class="avatar">SA</div>
+
+            <div class="profile-info">
+                <strong>Administrator</strong>
+                <small>Super Admin</small>
+            </div>
+
+            <i class="fa-solid fa-chevron-down profile-chevron"></i>
+
+        </button>
+
+        <div class="profile-menu" id="profileMenu" hidden>
+
+            <p>Administrator</p>
+            <small>Super Admin · Demo account</small>
+
+            <button id="accountButton">
+                <i class="fa-regular fa-user"></i>
+                Account information
+            </button>
+
+            <button id="profileLock">
+                <i class="fa-solid fa-lock"></i>
+                Lock workspace
+            </button>
+
+            <button id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN WORKSPACE
+    ========================================== -->
+
+    <main class="workspace">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                EOC / Rescue Dispatch
+            </div>
+
+            <span class="demo-badge">
+                DEMO • Firebase not connected
+            </span>
+
+            <span class="clock-badge" id="currentTime">
+                --:-- MYT
+            </span>
+
+            <button class="header-btn" id="globalSearch">
+                Search
+            </button>
+
+            <button class="header-btn" id="lockButton">
+                Lock
+            </button>
+
+        </header>
+
+
+        <div class="main-content">
+
+            <!-- PAGE HEADING -->
+
+            <section class="page-heading dispatch-heading">
+
+                <div>
+
+                    <h2>Rescue Dispatch</h2>
+
+                    <p>
+                        Coordinate PPS evacuation responders
+                        and monitor active missions.
+                    </p>
+
+                </div>
+
+                <button class="btn btn-primary" id="newDispatch">
+
+                    <i class="fa-solid fa-plus"></i>
+                    New dispatch
+
+                </button>
+
+            </section>
+
+
+            <!-- =====================================
+                 OPERATIONAL SUMMARY
+            ====================================== -->
+
+            <section class="summary-grid">
+
+                <button class="summary-card" id="awaitingCard">
+
+                    <span>Awaiting dispatch</span>
+
+                    <strong class="text-danger" id="awaitingCount">
+                        04
+                    </strong>
+
+                </button>
+
+                <button class="summary-card" id="activeCard">
+
+                    <span>Active missions</span>
+
+                    <strong class="text-primary" id="activeCount">
+                        10
+                    </strong>
+
+                </button>
+
+                <button class="summary-card" id="availableCard">
+
+                    <span>Available responders</span>
+
+                    <strong class="text-success" id="availableCount">
+                        06
+                    </strong>
+
+                </button>
+
+                <button class="summary-card" id="completedCard">
+
+                    <span>Completed today</span>
+
+                    <strong id="completedCount">
+                        18
+                    </strong>
+
+                </button>
+
+            </section>
+
+
+            <!-- =====================================
+                 MASTER DETAIL WORKSPACE
+            ====================================== -->
+
+            <section class="dispatch-layout">
+
+
+                <!-- LEFT: RESCUE MISSIONS -->
+
+                <section class="panel queue-panel" id="queuePanel">
+
+                    <h3>Rescue missions</h3>
+
+                    <div class="queue-toolbar">
+
+                        <span id="queueSubtitle">
+                            Priority first · 4 shown
+                        </span>
+
+                        <button class="btn btn-secondary"
+                                id="filterToggle"
+                                aria-expanded="false">
+
+                            Filters
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- FILTER CONTROLS -->
+
+                    <div class="filter-panel" id="filterPanel" hidden>
+
+                        <label for="priorityFilter">
+                            Priority
+                        </label>
+
+                        <select id="priorityFilter">
+
+                            <option value="All">All priorities</option>
+                            <option value="Critical">Critical</option>
+                            <option value="High">High</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="Low">Low</option>
+
+                        </select>
+
+                        <label for="assignmentFilter">
+                            Assignment
+                        </label>
+
+                        <select id="assignmentFilter">
+
+                            <option value="All">All assignments</option>
+                            <option value="Assigned">Assigned</option>
+                            <option value="Unassigned">Unassigned</option>
+
+                        </select>
+
+                        <label for="sortFilter">
+                            Sort by
+                        </label>
+
+                        <select id="sortFilter">
+
+                            <option value="priority">Priority first</option>
+                            <option value="newest">Newest first</option>
+                            <option value="oldest">Oldest first</option>
+
+                        </select>
+
+                        <button class="btn btn-secondary" id="resetFilters">
+                            Reset filters
+                        </button>
+
+                    </div>
+
+
+                    <!-- SEARCH -->
+
+                    <div class="search-box">
+
+                        <input type="search"
+                               id="missionSearch"
+                               placeholder="Search mission, location or responder"
+                               aria-label="Search rescue missions">
+
+                    </div>
+
+
+                    <!-- STATUS TABS -->
+
+                    <div class="status-tabs">
+
+                        <button class="tab active"
+                                data-status="Awaiting"
+                                id="awaitingTab">
+
+                            Awaiting 4
+
+                        </button>
+
+                        <button class="tab"
+                                data-status="Active"
+                                id="activeTab">
+
+                            Active 10
+
+                        </button>
+
+                        <button class="tab"
+                                data-status="Completed">
+
+                            Completed
+
+                        </button>
+
+                        <button class="tab"
+                                data-status="All">
+
+                            All
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- DYNAMIC MISSION LIST -->
+
+                    <div class="mission-list" id="missionList">
+
+                        <!-- Generated by JavaScript -->
+
+                    </div>
+
+
+                    <!-- QUEUE FOOTER -->
+
+                    <div class="queue-footer">
+
+                        <button class="btn btn-secondary"
+                                id="historyFilter">
+
+                            Exceptions / history
+
+                        </button>
+
+                        <span id="missionCount">
+                            4 of 32 records
+                        </span>
+
+                    </div>
+
+                    <button class="load-more" id="loadMoreButton">
+
+                        Show more missions
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                </section>
+
+
+                <!-- =================================
+                     RIGHT: MISSION DETAILS
+                ================================== -->
+
+                <section class="panel detail-panel" id="detailPanel">
+
+                    <div class="empty-state" id="emptyDetail" hidden>
+
+                        <i class="fa-solid fa-truck-medical"></i>
+
+                        <h3>No mission selected</h3>
+
+                        <p>
+                            Select a rescue mission to review
+                            its details and assignment.
+                        </p>
+
+                    </div>
+
+
+                    <div id="missionContent">
+
+                        <!-- MISSION HEADER -->
+
+                        <div class="detail-reference" id="missionReference">
+                            MISSION DETAILS / SOS-024
+                        </div>
+
+                        <div class="report-heading">
+
+                            <div>
+
+                                <h2 id="missionTitle">
+                                    Family stranded
+                                </h2>
+
+                                <p id="missionSubtitle">
+                                    Kg. Sungai Rasau · Verified 6 minutes ago
+                                </p>
+
+                            </div>
+
+                            <span class="priority-badge critical"
+                                  id="missionPriority">
+
+                                CRITICAL
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- INCIDENT SUMMARY -->
+
+                        <div class="incident-summary">
+
+                            <div class="info-item">
+
+                                <span>People affected</span>
+
+                                <strong id="missionPeople">
+                                    4 people
+                                </strong>
+
+                            </div>
+
+                            <div class="info-item">
+
+                                <span>Verification</span>
+
+                                <strong class="text-success"
+                                        id="missionVerification">
+
+                                    Verified
+
+                                </strong>
+
+                            </div>
+
+                            <div class="info-item">
+
+                                <span>Assignment</span>
+
+                                <strong class="text-danger"
+                                        id="missionAssignment">
+
+                                    Unassigned
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="section-divider"></div>
+
+
+                        <!-- RESCUE REQUIREMENTS -->
+
+                        <section class="rescue-requirements">
+
+                            <h3>Rescue requirements</h3>
+
+                            <p id="missionRequirements">
+
+                                Flood evacuation and water rescue ·
+                                4 expected evacuees
+
+                            </p>
+
+                            <div class="mission-status-line">
+
+                                <span class="mission-status awaiting"
+                                      id="missionStatus">
+
+                                    Awaiting dispatch
+
+                                </span>
+
+                                <span class="helper-text"
+                                      id="assignmentDescription">
+
+                                    No existing assignment · Demo
+
+                                </span>
+
+                            </div>
+
+                        </section>
+
+
+                        <div class="section-divider"></div>
+
+
+                        <!-- =================================
+                             RESPONDER ASSIGNMENT
+                        ================================== -->
+
+                        <section class="responder-section"
+                                 id="responderSection">
+
+                            <div class="section-heading-inline">
+
+                                <h3>Assign evacuation responder</h3>
+
+                                <span class="helper-text">
+
+                                    · Authorised PPS responders only
+
+                                </span>
+
+                            </div>
+
+                            <div class="responder-list" id="responderList">
+
+                                <!-- Generated by JavaScript -->
+
+                            </div>
+
+                            <p class="helper-text responder-helper">
+
+                                Confirm responder eligibility, equipment
+                                and current availability.
+
+                            </p>
+
+                        </section>
+
+
+                        <!-- =================================
+                             RECEIVING PPS
+                        ================================== -->
+
+                        <section class="receiving-section">
+
+                            <h3>
+                                Receiving PPS · evacuation only
+                            </h3>
+
+                            <div class="receiving-card">
+
+                                <div>
+
+                                    <strong id="receivingPPS">
+                                        PPS Dewan Komuniti
+                                    </strong>
+
+                                    <p id="receivingCapacity">
+
+                                        2.4 km · 85 / 200 occupants ·
+                                        115 spaces available
+
+                                    </p>
+
+                                </div>
+
+                                <button class="btn btn-secondary"
+                                        id="changePPS">
+
+                                    Change
+
+                                </button>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- =================================
+                             MISSION INSTRUCTIONS
+                        ================================== -->
+
+                        <section class="instruction-section">
+
+                            <h3>Mission instructions</h3>
+
+                            <textarea id="missionInstructions"
+                                      rows="2"
+                                      aria-label="Mission instructions"
+                                      placeholder="Add access restrictions, victim requirements or equipment notes..."></textarea>
+
+                            <div class="road-notice">
+
+                                <span class="road-badge">
+                                    Road restriction
+                                </span>
+
+                                <span id="roadRestriction">
+
+                                    Confirm accessibility
+                                    with field personnel.
+
+                                </span>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- PRIMARY MISSION ACTIONS -->
+
+                        <div class="dispatch-actions">
+
+                            <button class="btn btn-primary"
+                                    id="confirmDispatch">
+
+                                Confirm &amp; dispatch
+
+                            </button>
+
+                            <a href="map.html"
+                               class="btn btn-secondary"
+                               id="suggestedRoute">
+
+                                View suggested route
+
+                            </a>
+
+                            <a href="verification.html"
+                               class="btn btn-secondary"
+                               id="viewReport">
+
+                                View report
+
+                            </a>
+
+                        </div>
+
+
+                        <div class="section-divider"></div>
+
+
+                        <!-- SECONDARY MISSION ACTIONS -->
+
+                        <div class="secondary-actions">
+
+                            <button class="text-button"
+                                    id="progressHistory">
+
+                                Progress &amp; history
+
+                            </button>
+
+                            <button class="text-button"
+                                    id="contactResponder">
+
+                                Contact responder
+
+                            </button>
+
+                            <button class="text-button"
+                                    id="reassignStatus">
+
+                                Reassign / view status
+
+                            </button>
+
+                        </div>
+
+                        <p class="helper-text" id="trackingNotice">
+
+                            Acceptance tracking · Last GPS unavailable ·
+                            Audit trail
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- DEMONSTRATION NOTICE -->
+
+            <p class="demo-notice">
+
+                Demonstration data · Firebase not connected ·
+                Assignment and status changes recorded in audit history
+
+            </p>
+
+
+            <!-- =====================================
+                 MISSION EXCEPTIONS AND OUTCOMES
+            ====================================== -->
+
+            <section class="panel mission-exceptions">
+
+                <h2>Mission exceptions &amp; outcomes</h2>
+
+                <p class="exception-subtitle">
+                    Public safety and staff field updates
+                </p>
+
+                <div id="exceptionUpdates">
+
+                    <p>
+
+                        SOS-024 • Safety update received •
+                        Rescue remains active pending review.
+
+                    </p>
+
+                    <p>
+
+                        RT-0417 • Access obstruction /
+                        additional support • Review assigned
+                        personnel and route.
+
+                    </p>
+
+                </div>
+
+                <p>
+
+                    Outcome: people assisted, receiving PPS /
+                    medical care / safe elsewhere /
+                    further assistance required.
+
+                </p>
+
+                <p>
+
+                    Lifecycle: assigned → accepted → en route →
+                    on scene → outcome → completed.
+                    Cancellation requires acknowledgement.
+
+                </p>
+
+                <div class="exception-actions">
+
+                    <a href="verification.html"
+                       id="reviewIncident"
+                       class="btn btn-primary">
+
+                        Review incident
+
+                    </a>
+
+                    <a href="map.html"
+                       id="reviewRoad"
+                       class="btn btn-primary">
+
+                        Review road conditions
+
+                    </a>
+
+                    <a href="pps.html"
+                       id="reviewPPS"
+                       class="btn btn-primary">
+
+                        Review receiving PPS
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =============================================
+     REUSABLE MODAL
+============================================= -->
+
+<dialog class="modal" id="modal">
+
+    <div class="modal-header">
+
+        <h2 id="modalTitle">
+            Confirmation
+        </h2>
+
+        <button class="close-modal"
+                id="closeModal"
+                aria-label="Close dialog">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <div class="modal-body" id="modalBody"></div>
+
+    <div class="modal-footer" id="modalFooter"></div>
+
+</dialog>
+
+
+<!-- TOAST NOTIFICATION -->
+
+<div class="toast-container"
+     id="toastContainer"
+     role="status"
+     aria-live="polite">
+</div>
+
+
+<!-- DEMO LOCK SCREEN -->
+
+<dialog class="lock-screen" id="lockScreen">
+
+    <div class="lock-content">
+
+        <div class="lock-icon">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <h2>Workspace locked</h2>
+
+        <p>SafeZone Emergency Operations Centre</p>
+
+        <p class="helper-text">
+            Demonstration lock only — not secure authentication.
+        </p>
+
+        <button class="btn btn-primary" id="unlockButton">
+
+            Resume demo workspace
+
+        </button>
+
+        <a href="index.html">Return to sign in</a>
+
+    </div>
+
+</dialog>
+
+</body>
+</html>

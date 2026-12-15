@@ -1,0 +1,1604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SafeZone | Live Master Map</title>
+
+    <!-- Typography -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Shared Dashboard Styling -->
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <!-- Live Master Map Styling -->
+
+    <link rel="stylesheet" href="map.css">
+
+    <!-- Lucide Icons -->
+
+    <script defer
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js">
+    </script>
+
+</head>
+
+<body>
+
+<div class="app-layout" id="appLayout" hidden>
+
+    <!-- ========================================
+         01. SIDEBAR
+    ========================================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-icon">
+                <i data-lucide="shield-check"></i>
+            </div>
+
+            <div class="brand-text">
+
+                <h1>SafeZone</h1>
+
+                <p>Emergency Operations Centre</p>
+
+            </div>
+
+        </div>
+
+        <div class="workspace-card">
+
+            <div class="workspace-status">
+
+                <span class="status-dot"></span>
+
+                Demo workspace
+
+            </div>
+
+            <p>Shah Alam, Selangor</p>
+
+        </div>
+
+        <nav class="sidebar-navigation"
+             aria-label="Main navigation">
+
+            <div class="nav-group">
+
+                <p class="nav-heading">WORKSPACE</p>
+
+                <a href="dashboard.html"
+                   class="nav-link"
+                   title="Overview">
+
+                    <i data-lucide="layout-dashboard"></i>
+
+                    <span class="nav-text">Overview</span>
+
+                </a>
+
+            </div>
+
+            <div class="nav-group">
+
+                <p class="nav-heading">
+                    EMERGENCY OPERATIONS
+                </p>
+
+                <a href="map.html"
+                   class="nav-link active"
+                   aria-current="page"
+                   title="Live Master Map">
+
+                    <i data-lucide="map"></i>
+
+                    <span class="nav-text">
+                        Live Master Map
+                    </span>
+
+                </a>
+
+                <a href="verification.html"
+                   class="nav-link"
+                   title="Incident Verification">
+
+                    <i data-lucide="clipboard-check"></i>
+
+                    <span class="nav-text">
+                        Incident Verification
+                    </span>
+
+                    <span class="nav-count">7</span>
+
+                </a>
+
+                <a href="dispatch.html"
+                   class="nav-link"
+                   title="Rescue Dispatch">
+
+                    <i data-lucide="truck"></i>
+
+                    <span class="nav-text">
+                        Rescue Dispatch
+                    </span>
+
+                    <span class="nav-count">4</span>
+
+                </a>
+
+                <a href="broadcast.html"
+                   class="nav-link"
+                   title="Emergency Broadcast">
+
+                    <i data-lucide="megaphone"></i>
+
+                    <span class="nav-text">
+                        Emergency Broadcast
+                    </span>
+
+                </a>
+
+                <a href="pps.html"
+                   class="nav-link"
+                   title="PPS & Staff Monitor">
+
+                    <i data-lucide="house"></i>
+
+                    <span class="nav-text">
+                        PPS &amp; Staff Monitor
+                    </span>
+
+                </a>
+
+            </div>
+
+            <div class="nav-group">
+
+                <p class="nav-heading">
+                    ADMINISTRATION
+                </p>
+
+                <a href="analytics.html"
+                   class="nav-link"
+                   title="Analytics & Reports">
+
+                    <i data-lucide="chart-no-axes-combined"></i>
+
+                    <span class="nav-text">
+                        Analytics &amp; Reports
+                    </span>
+
+                </a>
+
+                <a href="audit.html"
+                   class="nav-link"
+                   title="System Audit Logs">
+
+                    <i data-lucide="history"></i>
+
+                    <span class="nav-text">
+                        System Audit Logs
+                    </span>
+
+                </a>
+
+                <a href="users.html"
+                   class="nav-link"
+                   title="Users & Access">
+
+                    <i data-lucide="shield-check"></i>
+
+                    <span class="nav-text">
+                        Users &amp; Access
+                    </span>
+
+                </a>
+
+            </div>
+
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <button type="button"
+                class="collapse-button"
+                id="collapseSidebar"
+                aria-expanded="true"
+                title="Collapse sidebar">
+
+            <i data-lucide="panel-left-close"></i>
+
+            <span class="nav-text">
+                Collapse sidebar
+            </span>
+
+        </button>
+
+        <!-- Administrator Profile -->
+
+        <div class="profile-wrapper">
+
+            <button type="button"
+                    class="profile-button"
+                    id="profileButton"
+                    aria-expanded="false"
+                    aria-controls="profileMenu">
+
+                <div class="avatar" id="profileAvatar">
+                    SA
+                </div>
+
+                <div class="profile-information">
+
+                    <strong id="administratorName">
+                        Administrator
+                    </strong>
+
+                    <span>Super Admin</span>
+
+                </div>
+
+                <i class="profile-chevron"
+                   data-lucide="chevrons-up-down">
+                </i>
+
+            </button>
+
+            <div class="profile-menu"
+                 id="profileMenu"
+                 hidden>
+
+                <div class="profile-menu-heading">
+
+                    <strong id="profileEmail">
+                        Demo administrator
+                    </strong>
+
+                    <span>Super Admin workspace</span>
+
+                </div>
+
+                <button type="button"
+                        id="accountButton">
+
+                    <i data-lucide="user-round"></i>
+
+                    Account details
+
+                </button>
+
+                <button type="button"
+                        id="profileLockButton">
+
+                    <i data-lucide="lock-keyhole"></i>
+
+                    Lock workspace
+
+                </button>
+
+                <button type="button"
+                        id="signOutButton"
+                        class="danger-text">
+
+                    <i data-lucide="log-out"></i>
+
+                    Sign out
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <button type="button"
+            class="sidebar-overlay"
+            id="sidebarOverlay"
+            aria-label="Close navigation"
+            hidden>
+    </button>
+
+
+    <!-- ========================================
+         02. MAIN WORKSPACE
+    ========================================= -->
+
+    <div class="workspace">
+
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <button type="button"
+                        class="mobile-menu-button"
+                        id="mobileMenuButton"
+                        aria-label="Open navigation">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+                <span class="breadcrumb">
+                    EOC / Live Master Map
+                </span>
+
+            </div>
+
+            <div class="connection-status"
+                 id="connectionStatus">
+
+                DEMO • Firebase not connected
+
+            </div>
+
+            <div class="clock" id="malaysiaClock">
+                --:-- MYT
+            </div>
+
+            <button type="button"
+                    class="header-button"
+                    id="headerSearch">
+
+                Search
+
+            </button>
+
+            <button type="button"
+                    class="header-button"
+                    id="lockButton">
+
+                Lock
+
+            </button>
+
+        </header>
+
+
+        <!-- ========================================
+             03. MAIN CONTENT
+        ========================================= -->
+
+        <main class="main-content">
+
+            <div class="dashboard-content map-content">
+
+                <section class="dashboard-heading">
+
+                    <div>
+
+                        <h2>Live Master Map</h2>
+
+                        <p>
+                            Incident locations, evacuation routing
+                            and field response • Demonstration data
+                        </p>
+
+                    </div>
+
+                    <a href="dashboard.html"
+                       class="button button-secondary">
+
+                        Return to overview
+
+                    </a>
+
+                </section>
+
+
+                <!-- ========================================
+                     04. OPERATIONAL INDICATORS
+                ========================================= -->
+
+                <section class="map-metrics">
+
+                    <div class="map-metric">
+
+                        <p>Critical SOS</p>
+
+                        <strong id="criticalCount">3</strong>
+
+                    </div>
+
+                    <div class="map-metric">
+
+                        <p>Field reports</p>
+
+                        <strong>24</strong>
+
+                    </div>
+
+                    <div class="map-metric">
+
+                        <p>Active PPS</p>
+
+                        <strong id="activePPSCount">
+                            2 / 3
+                        </strong>
+
+                    </div>
+
+                    <div class="map-metric">
+
+                        <p>Available teams</p>
+
+                        <strong>Demo</strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================================
+                     05. MAP TOOLBAR
+                ========================================= -->
+
+                <section class="map-toolbar panel">
+
+                    <button class="map-control"
+                            id="searchLocation"
+                            type="button">
+
+                        Search location / incident ID
+
+                    </button>
+
+                    <select id="districtFilter"
+                            class="map-control"
+                            aria-label="Filter by district">
+
+                        <option value="all">
+                            District: All
+                        </option>
+
+                        <option value="Petaling">
+                            Petaling
+                        </option>
+
+                        <option value="Klang">
+                            Klang
+                        </option>
+
+                    </select>
+
+                    <select id="severityFilter"
+                            class="map-control"
+                            aria-label="Filter by severity">
+
+                        <option value="all">
+                            Severity: All
+                        </option>
+
+                        <option value="Critical">Critical</option>
+
+                        <option value="High">High</option>
+
+                        <option value="Normal">Normal</option>
+
+                    </select>
+
+                    <button type="button"
+                            class="map-control"
+                            id="layersButton">
+
+                        Layers
+
+                    </button>
+
+                    <button type="button"
+                            class="map-control primary-control"
+                            id="planRouteButton">
+
+                        Plan route
+
+                    </button>
+
+                    <button type="button"
+                            class="map-control"
+                            id="fullscreenButton">
+
+                        Fullscreen
+
+                    </button>
+
+                </section>
+
+
+                <!-- ========================================
+                     06. THREE-COLUMN MAP WORKSPACE
+                ========================================= -->
+
+                <section class="map-workspace"
+                         id="mapWorkspace">
+
+
+                    <!-- LEFT: INCIDENT QUEUE -->
+
+                    <article class="panel incident-queue">
+
+                        <div class="map-section-heading">
+
+                            <h3>Active incidents</h3>
+
+                            <button type="button"
+                                    class="plain-control"
+                                    id="toggleQueue"
+                                    aria-expanded="true"
+                                    aria-label="Collapse incident queue">
+
+                                −
+
+                            </button>
+
+                        </div>
+
+                        <div id="queueBody">
+
+                            <p class="small-description"
+                               id="queueSummary">
+
+                                Priority first · 3 active incidents
+
+                            </p>
+
+                            <select class="map-control queue-filter"
+                                    id="incidentTypeFilter"
+                                    aria-label="Filter incident type">
+
+                                <option value="all">
+                                    All / SOS / Reports
+                                </option>
+
+                                <option value="sos">SOS only</option>
+
+                                <option value="reports">
+                                    Reports only
+                                </option>
+
+                            </select>
+
+                            <div class="incident-list"
+                                 id="incidentList">
+
+                                <!-- Generated by JavaScript -->
+
+                            </div>
+
+                            <p class="small-description">
+                                Select incident to focus map
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ========================================
+                         CENTRE: INTERACTIVE MAP
+                    ========================================= -->
+
+                    <article class="panel central-map-panel">
+
+                        <div class="map-title-row">
+
+                            <h3>Incident &amp; relief map</h3>
+
+                            <span class="demo-map-label">
+                                DEMO MAP
+                            </span>
+
+                        </div>
+
+
+                        <!-- Map Canvas -->
+
+                        <div class="map-viewport"
+                             id="mapViewport"
+                             tabindex="0"
+                             aria-label="Interactive fictional schematic map. Use arrow keys to pan.">
+
+                            <svg id="operationalMap"
+                                 viewBox="0 0 560 350"
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 aria-label="Illustrative map, not geographical navigation">
+
+                                <!-- Entire map transforms
+                                     during zoom and pan -->
+
+                                <g id="mapScene">
+
+                                    <!-- Land background -->
+
+                                    <rect width="560"
+                                          height="350"
+                                          fill="#D4D5CA"/>
+
+                                    <!-- Illustrative land areas -->
+
+                                    <g fill="#D9DFB9">
+
+                                        <rect x="18"
+                                              y="20"
+                                              width="125"
+                                              height="73"
+                                              rx="8"/>
+
+                                        <rect x="196"
+                                              y="26"
+                                              width="114"
+                                              height="63"
+                                              rx="8"/>
+
+                                        <rect x="410"
+                                              y="180"
+                                              width="125"
+                                              height="90"
+                                              rx="8"/>
+
+                                    </g>
+
+                                    <!-- Schematic road network -->
+
+                                    <g stroke="#FFFFFF"
+                                       stroke-width="12"
+                                       fill="none">
+
+                                        <path d="M175 0 V350"/>
+
+                                        <path d="M370 0 V350"/>
+
+                                        <path d="M555 0 V350"/>
+
+                                        <path d="M0 110 H560"/>
+
+                                        <path d="M0 228 H560"/>
+
+                                        <path d="M0 280 L560 78"/>
+
+                                    </g>
+
+                                    <!-- Illustrative river -->
+
+                                    <path
+                                        d="M-20 173
+                                           C100 103 176 129 247 174
+                                           S412 257 580 167"
+                                        fill="none"
+                                        stroke="#B7BAB5"
+                                        stroke-width="24"/>
+
+                                    <!-- Road condition layer -->
+
+                                    <g id="roadLayer">
+
+                                        <path id="closedRoadLine"
+                                              d="M370 228 H555"
+                                              stroke="#A92D32"
+                                              stroke-width="6"
+                                              stroke-dasharray="11 5"
+                                              fill="none"/>
+
+                                    </g>
+
+                                    <!-- Preview route layer -->
+
+                                    <g id="routeLayer">
+
+                                        <polyline
+                                            id="routeLine"
+                                            points=""
+                                            stroke="#365E80"
+                                            stroke-width="5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            fill="none"/>
+
+                                        <circle id="routeStartPoint"
+                                                r="6"
+                                                fill="#365E80"
+                                                stroke="#FFFFFF"
+                                                stroke-width="2"
+                                                visibility="hidden"/>
+
+                                        <circle id="routeEndPoint"
+                                                r="6"
+                                                fill="#365E80"
+                                                stroke="#FFFFFF"
+                                                stroke-width="2"
+                                                visibility="hidden"/>
+
+                                    </g>
+
+                                    <!-- Markers generated by JS -->
+
+                                    <g id="markersLayer"></g>
+
+                                </g>
+
+                            </svg>
+
+                        </div>
+
+
+                        <!-- Map Controls -->
+
+                        <div class="map-actions">
+
+                            <button type="button"
+                                    class="map-control square-control"
+                                    id="zoomIn"
+                                    aria-label="Zoom in">
+
+                                +
+
+                            </button>
+
+                            <button type="button"
+                                    class="map-control square-control"
+                                    id="zoomOut"
+                                    aria-label="Zoom out">
+
+                                −
+
+                            </button>
+
+                            <button type="button"
+                                    class="map-control"
+                                    id="recenterMap">
+
+                                Recenter
+
+                            </button>
+
+                            <button type="button"
+                                    class="map-control"
+                                    id="legendButton">
+
+                                Legend
+
+                            </button>
+
+                        </div>
+
+                        <p class="small-description">
+
+                            Illustrative map · confirm routes in field
+
+                        </p>
+
+
+                        <!-- Map Legend -->
+
+                        <div class="map-legend-row"
+                             id="mapLegend">
+
+                            <span class="legend-label sos-legend">
+                                SOS
+                            </span>
+
+                            <span class="legend-label report-legend">
+                                Field report
+                            </span>
+
+                            <span class="legend-label pps-legend">
+                                Open PPS
+                            </span>
+
+                            <span class="legend-label report-legend">
+                                Almost full
+                            </span>
+
+                            <span class="legend-label sos-legend">
+                                Closed road
+                            </span>
+
+                            <span class="legend-label neutral-legend">
+                                Closed PPS
+                            </span>
+
+                        </div>
+
+
+                        <!-- ========================================
+                             07. MAP LAYERS
+                        ========================================= -->
+
+                        <div class="layer-controls"
+                             id="layerControls"
+                             aria-label="Map layers">
+
+                            <button type="button"
+                                    class="map-control layer-button"
+                                    data-layer="sos"
+                                    aria-pressed="true">
+
+                                ✓ SOS
+
+                            </button>
+
+                            <button type="button"
+                                    class="map-control layer-button"
+                                    data-layer="reports"
+                                    aria-pressed="true">
+
+                                ✓ Reports
+
+                            </button>
+
+                            <button type="button"
+                                    class="map-control layer-button"
+                                    data-layer="pps"
+                                    aria-pressed="true">
+
+                                ✓ PPS
+
+                            </button>
+
+                            <button type="button"
+                                    class="map-control layer-button"
+                                    data-layer="teams"
+                                    aria-pressed="true">
+
+                                ✓ Teams
+
+                            </button>
+
+                            <button type="button"
+                                    class="map-control layer-button"
+                                    data-layer="roads"
+                                    aria-pressed="true">
+
+                                ✓ Roads
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- ========================================
+                             08. ROUTE PLANNER
+                        ========================================= -->
+
+                        <section class="route-planner"
+                                 id="routePlanner">
+
+                            <h3>Route planner</h3>
+
+                            <div class="route-points">
+
+                                <button type="button"
+                                        class="map-control"
+                                        id="startPointButton">
+
+                                    Start: Select location
+
+                                </button>
+
+                                <button type="button"
+                                        class="map-control"
+                                        id="endPointButton">
+
+                                    End: SOS-024
+
+                                </button>
+
+                            </div>
+
+                            <div class="route-actions">
+
+                                <button type="button"
+                                        class="map-control blue-control"
+                                        id="previewRoute">
+
+                                    Preview route
+
+                                </button>
+
+                                <button type="button"
+                                        class="map-control"
+                                        id="alternativeRoute">
+
+                                    Alternative
+
+                                </button>
+
+                                <button type="button"
+                                        class="map-control"
+                                        id="clearRoute">
+
+                                    Clear
+
+                                </button>
+
+                            </div>
+
+                            <p class="small-description">
+
+                                Select on map or search address,
+                                PPS or team.
+
+                            </p>
+
+                            <div class="route-result"
+                                 id="routeResult"
+                                 aria-live="polite"
+                                 hidden>
+
+                                <!-- Generated by JavaScript -->
+
+                            </div>
+
+                        </section>
+
+                    </article>
+
+
+                    <!-- ========================================
+                         RIGHT: CONTEXTUAL INSPECTOR
+                    ========================================= -->
+
+                    <article class="panel incident-inspector">
+
+                        <div class="map-section-heading">
+
+                            <h3 id="inspectorHeading">
+                                Incident details
+                            </h3>
+
+                            <button type="button"
+                                    class="map-control square-control"
+                                    id="closeInspector"
+                                    aria-label="Clear selected location">
+
+                                ×
+
+                            </button>
+
+                        </div>
+
+                        <div id="selectedDetails"
+                             class="selected-details">
+
+                            <!-- Generated by JavaScript -->
+
+                        </div>
+
+                        <div id="incidentRelatedActions">
+
+                            <hr class="map-divider">
+
+                            <!-- Rescue Team -->
+
+                            <section class="inspector-section">
+
+                                <h3>Rescue team</h3>
+
+                                <p id="assignedTeam"
+                                   class="danger-text">
+
+                                    Unassigned
+
+                                </p>
+
+                                <div class="inline-actions">
+
+                                    <a href="dispatch.html?id=SOS-024"
+                                       id="assignTeamLink"
+                                       class="map-control primary-control">
+
+                                        Assign team
+
+                                    </a>
+
+                                    <a href="dispatch.html?id=SOS-024"
+                                       id="teamStatusLink"
+                                       class="map-control">
+
+                                        Team status
+
+                                    </a>
+
+                                </div>
+
+                            </section>
+
+                            <hr class="map-divider">
+
+
+                            <!-- Nearest Available PPS -->
+
+                            <section class="inspector-section">
+
+                                <h3>Nearest available PPS</h3>
+
+                                <div id="nearestPPS">
+
+                                    <!-- Generated by JavaScript -->
+
+                                </div>
+
+                                <button type="button"
+                                        class="map-control"
+                                        id="nearbyPPSButton">
+
+                                    View nearby PPS
+
+                                </button>
+
+                            </section>
+
+                            <hr class="map-divider">
+
+                        </div>
+
+
+                        <!-- Road Alert -->
+
+                        <section class="inspector-section">
+
+                            <h3>Road alert</h3>
+
+                            <p id="roadAlertText"
+                               class="danger-text">
+
+                                Jalan Contoh 4 · Flooded
+
+                            </p>
+
+                            <div class="inline-actions">
+
+                                <button type="button"
+                                        class="map-control"
+                                        id="manageClosure">
+
+                                    Manage closure
+
+                                </button>
+
+                                <button type="button"
+                                        class="map-control"
+                                        id="roadRouteButton">
+
+                                    Route
+
+                                </button>
+
+                            </div>
+
+                        </section>
+
+                        <hr class="map-divider">
+
+                        <p class="small-description">
+
+                            GPS unverified · Demo data only
+
+                        </p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ========================================
+                     09. DATA FRESHNESS
+                ========================================= -->
+
+                <div class="data-freshness">
+
+                    <strong class="warning-text">
+                        DEMO · disconnected
+                    </strong>
+
+                    <span id="lastUpdate">
+                        Last update unavailable
+                    </span>
+
+                    <span>GPS unavailable</span>
+
+                    <button type="button"
+                            class="audit-history-button"
+                            id="localHistoryButton">
+
+                        Audit history
+
+                    </button>
+
+                </div>
+
+
+                <!-- ========================================
+                     10. FIELD RESPONDER UPDATES
+                ========================================= -->
+
+                <section class="panel field-updates">
+
+                    <h3>Field updates from responders</h3>
+
+                    <p class="field-update-caption">
+
+                        Mission-linked operational updates
+                        • illustrative
+
+                    </p>
+
+                    <p>
+
+                        RT–0417 • Road blocked or flooded
+                        • Review before publishing road closure.
+
+                    </p>
+
+                    <p>
+
+                        SOS–024 • Requester location changed
+                        • Review latest reported location
+                        with assigned responder.
+
+                    </p>
+
+                    <p>
+
+                        Additional support and access issues
+                        remain linked to the mission;
+                        do not close automatically.
+
+                    </p>
+
+                    <p>
+
+                        Public map receives verified hazard
+                        and road condition updates only.
+
+                    </p>
+
+                    <div class="field-update-actions">
+
+                        <a href="dispatch.html?id=RT-0417"
+                           class="button button-primary">
+
+                            Review rescue mission
+
+                        </a>
+
+                        <a href="verification.html?id=SOS-024"
+                           class="button button-primary">
+
+                            Verify field report
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     11. SEARCH SUGGESTIONS
+========================================= -->
+
+<dialog class="modal" id="searchDialog">
+
+    <div class="modal-header">
+
+        <div>
+
+            <p class="modal-eyebrow">
+                SAFEZONE / LOCATION SEARCH
+            </p>
+
+            <h2 id="searchTitle">Search location</h2>
+
+        </div>
+
+        <button type="button"
+                class="close-button"
+                data-close="searchDialog"
+                aria-label="Close search">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <div class="search-input-wrapper">
+
+        <i data-lucide="search"></i>
+
+        <input type="search"
+               id="locationSearchInput"
+               placeholder="Search address, incident, PPS or team..."
+               autocomplete="off"
+               aria-label="Search sample locations">
+
+        <kbd>ESC</kbd>
+
+    </div>
+
+    <p class="small-description search-note">
+
+        Search covers demonstration records only.
+
+    </p>
+
+    <div class="search-results"
+         id="locationSearchResults"
+         aria-live="polite">
+
+    </div>
+
+</dialog>
+
+
+<!-- ========================================
+     12. ROAD CLOSURE MANAGEMENT
+========================================= -->
+
+<dialog class="modal small-modal"
+        id="roadDialog">
+
+    <div class="modal-header">
+
+        <div>
+
+            <p class="modal-eyebrow">
+                ROAD CONDITION / DEMO
+            </p>
+
+            <h2>Manage road closure</h2>
+
+        </div>
+
+        <button type="button"
+                class="close-button"
+                data-close="roadDialog"
+                aria-label="Close road management">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <form id="roadForm">
+
+        <div class="form-field">
+
+            <label>Road location</label>
+
+            <p class="road-name">
+                Jalan Contoh 4
+            </p>
+
+        </div>
+
+        <div class="form-field">
+
+            <label for="roadStatus">
+                Road availability
+            </label>
+
+            <select id="roadStatus" required>
+
+                <option value="Closed">Closed</option>
+
+                <option value="Open">Open</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-field">
+
+            <label for="closureReason">
+                Reason for status change
+            </label>
+
+            <textarea id="closureReason"
+                      rows="4"
+                      maxlength="300"
+                      placeholder="Describe the reported condition..."
+                      required></textarea>
+
+        </div>
+
+        <label class="confirmation-checkbox">
+
+            <input type="checkbox"
+                   id="confirmDemoChange"
+                   required>
+
+            I understand this changes fictional demo
+            data only and does not publish a real road alert.
+
+        </label>
+
+        <div class="modal-actions">
+
+            <button type="button"
+                    class="button button-secondary"
+                    data-close="roadDialog">
+
+                Cancel
+
+            </button>
+
+            <button type="submit"
+                    class="button button-primary">
+
+                Save road condition
+
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- ========================================
+     13. NEARBY PPS
+========================================= -->
+
+<dialog class="modal" id="nearbyDialog">
+
+    <div class="modal-header">
+
+        <div>
+
+            <p class="modal-eyebrow">
+                PPS / CAPACITY DIRECTORY
+            </p>
+
+            <h2>Nearby relief centres</h2>
+
+        </div>
+
+        <button type="button"
+                class="close-button"
+                data-close="nearbyDialog"
+                aria-label="Close relief centre list">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <p class="modal-description">
+
+        Ordered by schematic proximity.
+        Actual road distances are unavailable.
+
+    </p>
+
+    <div id="nearbyPPSList"
+         class="nearby-pps-list">
+
+    </div>
+
+</dialog>
+
+
+<!-- ========================================
+     14. ACCOUNT DETAILS
+========================================= -->
+
+<dialog class="modal small-modal"
+        id="accountDialog">
+
+    <div class="modal-header">
+
+        <h2>Account details</h2>
+
+        <button type="button"
+                class="close-button"
+                data-close="accountDialog"
+                aria-label="Close account details">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <div class="account-details">
+
+        <div class="account-avatar">SA</div>
+
+        <h3 id="accountName">Administrator</h3>
+
+        <p id="accountEmail">
+            Demo administrator
+        </p>
+
+    </div>
+
+    <div class="detail-row">
+
+        <span>Role</span>
+
+        <strong>Super Admin</strong>
+
+    </div>
+
+    <div class="detail-row">
+
+        <span>Workspace</span>
+
+        <strong>Shah Alam EOC</strong>
+
+    </div>
+
+    <div class="modal-actions">
+
+        <button type="button"
+                class="button button-secondary"
+                data-close="accountDialog">
+
+            Close
+
+        </button>
+
+    </div>
+
+</dialog>
+
+
+<!-- ========================================
+     15. SESSION LOCK
+========================================= -->
+
+<dialog class="modal small-modal"
+        id="lockDialog">
+
+    <div class="modal-header">
+
+        <h2>Lock workspace</h2>
+
+        <button type="button"
+                class="close-button"
+                data-close="lockDialog"
+                aria-label="Close lock confirmation">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <p class="modal-description">
+
+        Your current session will end and
+        you will return to the SafeZone login page.
+
+    </p>
+
+    <p class="danger-text"
+       id="lockError"
+       hidden>
+
+    </p>
+
+    <div class="modal-actions">
+
+        <button type="button"
+                class="button button-secondary"
+                data-close="lockDialog">
+
+            Cancel
+
+        </button>
+
+        <button type="button"
+                class="button button-primary"
+                id="confirmLock">
+
+            Lock workspace
+
+        </button>
+
+    </div>
+
+</dialog>
+
+
+<!-- ========================================
+     16. LOCAL DEMO HISTORY
+========================================= -->
+
+<dialog class="modal" id="historyDialog">
+
+    <div class="modal-header">
+
+        <div>
+
+            <p class="modal-eyebrow">
+                LOCAL DEMONSTRATION RECORDS
+            </p>
+
+            <h2>Road condition history</h2>
+
+        </div>
+
+        <button type="button"
+                class="close-button"
+                data-close="historyDialog"
+                aria-label="Close history">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <p class="modal-description">
+
+        Local changes only. This is not the trusted
+        system audit log.
+
+    </p>
+
+    <div id="historyList"
+         class="history-list">
+
+    </div>
+
+    <div class="modal-actions">
+
+        <a href="audit.html"
+           class="button button-primary">
+
+            Open system audit logs
+
+        </a>
+
+    </div>
+
+</dialog>
+
+
+<!-- Toast Notification -->
+
+<div class="toast"
+     id="toast"
+     role="status"
+     aria-live="polite"
+     hidden>
+
+</div>
+
+<script type="module" src="map.js"></script>
+
+</body>
+
+</html>

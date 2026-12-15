@@ -1,0 +1,1117 @@
+
+/* =============================================
+   SAFEZONE — RESCUE DISPATCH
+   FIELDWORK / AXIS CENTRAL
+============================================= */
+
+@import url("verification.css");
+
+
+/* =============================================
+   ADDITIONAL DESIGN TOKENS
+============================================= */
+
+:root {
+
+    --dispatch-blue: #3c6997;
+    --dispatch-blue-light: #e5edf5;
+
+    --dispatch-purple: #7950bd;
+    --dispatch-purple-light: #eee7f8;
+
+    --dispatch-amber: #986a24;
+    --dispatch-amber-light: #f5eddb;
+
+}
+
+
+/* =============================================
+   PAGE HEADING
+============================================= */
+
+.dispatch-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 16px;
+
+}
+
+.dispatch-heading > div {
+
+    min-width: 0;
+
+}
+
+.dispatch-heading .btn {
+
+    flex-shrink: 0;
+    padding: 10px 15px;
+
+}
+
+
+/* =============================================
+   MAIN DISPATCH WORKSPACE
+============================================= */
+
+.dispatch-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(280px, 354px)
+        minmax(0, 1fr);
+
+    gap: 16px;
+
+    align-items: start;
+
+}
+
+.dispatch-layout .queue-panel {
+
+    padding: 16px;
+
+}
+
+.dispatch-layout .detail-panel {
+
+    padding: 18px;
+
+}
+
+.dispatch-layout .report-heading {
+
+    margin-bottom: 10px;
+
+}
+
+.dispatch-layout .report-heading h2 {
+
+    font-size: 24px;
+
+}
+
+.dispatch-layout .section-divider {
+
+    margin: 10px 0;
+
+}
+
+
+/* =============================================
+   MISSION QUEUE
+============================================= */
+
+.mission-list {
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+}
+
+.mission-card {
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    gap: 5px;
+    align-items: flex-start;
+
+    padding: 12px;
+
+    text-align: left;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
+
+}
+
+.mission-card:hover {
+
+    background: var(--background);
+
+    border-color: #84936b;
+
+}
+
+.mission-card.selected {
+
+    background: var(--accent);
+
+    border-color: #93c5fd;
+
+}
+
+.mission-meta {
+
+    font-size: 12px;
+    color: var(--muted);
+
+}
+
+.mission-name {
+
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+
+}
+
+.mission-location {
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    overflow-wrap: anywhere;
+
+}
+
+.mission-state {
+
+    font-size: 12px;
+    font-weight: 500;
+
+}
+
+.mission-state.awaiting {
+
+    color: var(--danger);
+
+}
+
+.mission-state.acceptance {
+
+    color: var(--dispatch-amber);
+
+}
+
+.mission-state.enroute {
+
+    color: var(--dispatch-blue);
+
+}
+
+.mission-state.inprogress {
+
+    color: var(--dispatch-purple);
+
+}
+
+.mission-state.completed {
+
+    color: var(--success);
+
+}
+
+.mission-state.exception {
+
+    color: var(--danger);
+
+}
+
+.mission-state.cancelled {
+
+    color: var(--muted);
+
+}
+
+.queue-footer {
+
+    justify-content: flex-start;
+
+}
+
+
+/* =============================================
+   RESCUE REQUIREMENTS
+============================================= */
+
+.rescue-requirements h3 {
+
+    margin-bottom: 6px;
+
+}
+
+.rescue-requirements > p {
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    margin-bottom: 8px;
+
+}
+
+.mission-status-line {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+.mission-status {
+
+    display: inline-flex;
+    align-items: center;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    padding: 4px 8px;
+
+    border-radius: 5px;
+
+}
+
+.mission-status.awaiting {
+
+    background: var(--danger-light);
+    color: var(--danger);
+
+}
+
+.mission-status.acceptance {
+
+    background: var(--dispatch-amber-light);
+    color: var(--dispatch-amber);
+
+}
+
+.mission-status.enroute {
+
+    background: var(--dispatch-blue-light);
+    color: var(--dispatch-blue);
+
+}
+
+.mission-status.inprogress {
+
+    background: var(--dispatch-purple-light);
+    color: var(--dispatch-purple);
+
+}
+
+.mission-status.completed {
+
+    background: var(--success-light);
+    color: var(--success);
+
+}
+
+.mission-status.exception {
+
+    background: var(--danger-light);
+    color: var(--danger);
+
+}
+
+.mission-status.cancelled {
+
+    background: var(--secondary);
+    color: var(--muted);
+
+}
+
+
+/* =============================================
+   RESPONDER SECTION
+============================================= */
+
+.section-heading-inline {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 8px;
+
+}
+
+.responder-list {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+}
+
+.responder-card {
+
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 60px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    padding: 11px 13px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+}
+
+.responder-card:hover {
+
+    background: var(--background);
+
+}
+
+.responder-card.selected {
+
+    background: var(--accent);
+
+    border-color: #93c5fd;
+
+}
+
+.responder-card.unavailable {
+
+    opacity: 0.55;
+
+    cursor: not-allowed;
+
+}
+
+.responder-radio {
+
+    width: 15px;
+    height: 15px;
+
+    accent-color: var(--primary);
+
+    flex-shrink: 0;
+
+    margin-top: 4px;
+
+}
+
+.responder-information {
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 4px;
+
+}
+
+.responder-information strong {
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--text);
+
+}
+
+.responder-information small {
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    overflow-wrap: anywhere;
+
+}
+
+.responder-availability {
+
+    font-size: 12px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    color: var(--success);
+
+}
+
+.responder-availability.busy {
+
+    color: var(--warning);
+
+}
+
+.responder-availability.offline {
+
+    color: var(--muted);
+
+}
+
+.responder-helper {
+
+    margin-top: 9px;
+
+}
+
+
+/* =============================================
+   RECEIVING PPS
+============================================= */
+
+.receiving-section {
+
+    margin-top: 10px;
+
+}
+
+.receiving-section h3 {
+
+    margin-bottom: 7px;
+
+}
+
+.receiving-card {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-height: 58px;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    padding: 10px 12px;
+
+    background: white;
+
+}
+
+.receiving-card > div {
+
+    min-width: 0;
+
+}
+
+.receiving-card strong {
+
+    font-size: 14px;
+    font-weight: 600;
+
+}
+
+.receiving-card p {
+
+    font-size: 12px;
+
+    color: var(--success);
+
+    margin-top: 3px;
+
+}
+
+.receiving-card .btn {
+
+    flex-shrink: 0;
+
+}
+
+
+/* =============================================
+   MISSION INSTRUCTIONS
+============================================= */
+
+.instruction-section {
+
+    margin-top: 10px;
+
+}
+
+.instruction-section h3 {
+
+    margin-bottom: 7px;
+
+}
+
+#missionInstructions {
+
+    display: block;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 11px 12px;
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    color: var(--text);
+
+    font-size: 12px;
+
+    resize: vertical;
+
+}
+
+#missionInstructions::placeholder {
+
+    color: var(--muted);
+
+}
+
+.road-notice {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 9px;
+
+    font-size: 12px;
+    color: var(--muted);
+
+}
+
+.road-badge {
+
+    background: var(--warning-light);
+
+    color: var(--warning);
+
+    padding: 4px 8px;
+
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 500;
+
+}
+
+
+/* =============================================
+   DISPATCH ACTIONS
+============================================= */
+
+.dispatch-actions {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 10px;
+
+}
+
+.dispatch-layout .secondary-actions {
+
+    gap: 18px;
+
+}
+
+.dispatch-layout .secondary-actions button {
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    color: var(--primary);
+
+}
+
+
+/* =============================================
+   MISSION EXCEPTIONS & OUTCOMES
+============================================= */
+
+.mission-exceptions {
+
+    padding: 20px 24px;
+
+}
+
+.mission-exceptions h2 {
+
+    font-size: 22px;
+    font-weight: 600;
+
+    margin-bottom: 10px;
+
+}
+
+.mission-exceptions p {
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin-bottom: 8px;
+
+}
+
+.exception-subtitle {
+
+    color: var(--primary);
+
+    font-weight: 500;
+
+}
+
+.exception-actions {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 12px;
+
+}
+
+.exception-actions .btn {
+
+    min-width: 220px;
+
+    justify-content: flex-start;
+
+    padding: 11px 12px;
+
+}
+
+
+/* =============================================
+   MODAL FORM ELEMENTS
+============================================= */
+
+.modal-field {
+
+    margin-bottom: 14px;
+
+}
+
+.modal-field label {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-weight: 500;
+
+}
+
+.modal-field input,
+.modal-field select,
+.modal-field textarea {
+
+    width: 100%;
+
+}
+
+.modal-field input[type="checkbox"] {
+
+    width: auto;
+
+}
+
+.modal-check {
+
+    display: flex !important;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    color: var(--text) !important;
+
+    font-size: 12px;
+
+    margin: 12px 0;
+
+}
+
+.modal-check input {
+
+    margin-top: 3px;
+
+    accent-color: var(--primary);
+
+}
+
+.modal-option {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    border: 1px solid var(--border);
+
+    padding: 12px;
+
+    margin-bottom: 8px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+}
+
+.modal-option:hover {
+
+    background: var(--background);
+
+}
+
+.modal-option input[type="radio"] {
+
+    width: auto;
+
+    margin-top: 4px;
+
+    accent-color: var(--primary);
+
+}
+
+.modal-option-content {
+
+    flex: 1;
+
+}
+
+.modal-option-content strong {
+
+    font-size: 13px;
+
+}
+
+.modal-option-content small {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+    margin-top: 3px;
+
+}
+
+.capacity-available {
+
+    color: var(--success) !important;
+
+}
+
+.capacity-limited {
+
+    color: var(--warning) !important;
+
+}
+
+.capacity-full {
+
+    color: var(--danger) !important;
+
+}
+
+
+/* =============================================
+   MISSION PROGRESS TRACKER
+============================================= */
+
+.progress-tracker {
+
+    position: relative;
+
+    margin: 18px 0;
+
+}
+
+.progress-step {
+
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding-bottom: 22px;
+
+}
+
+.progress-step:not(:last-child)::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 13px;
+    top: 28px;
+
+    width: 2px;
+
+    height: calc(100% - 28px);
+
+    background: var(--border);
+
+}
+
+.progress-dot {
+
+    width: 28px;
+    height: 28px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--border);
+
+    border-radius: 50%;
+
+    background: var(--background);
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+}
+
+.progress-step.done .progress-dot {
+
+    background: var(--primary);
+    color: white;
+
+    border-color: var(--primary);
+
+}
+
+.progress-step.current .progress-dot {
+
+    background: var(--accent);
+    color: var(--primary);
+
+    border-color: #84936b;
+
+}
+
+.progress-step.done::after {
+
+    background: #84936b;
+
+}
+
+.progress-step-content {
+
+    padding-top: 4px;
+
+}
+
+.progress-step-content strong {
+
+    font-size: 13px;
+
+}
+
+.progress-step-content small {
+
+    display: block;
+
+    font-size: 11px;
+    color: var(--muted);
+
+    margin-top: 3px;
+
+}
+
+
+/* =============================================
+   RESPONDER DIRECTORY MODAL
+============================================= */
+
+.directory-row {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.directory-row:last-child {
+
+    border-bottom: none;
+
+}
+
+.directory-row strong {
+
+    font-size: 13px;
+
+}
+
+.directory-row small {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin-top: 4px;
+
+}
+
+
+/* =============================================
+   RESPONSIVE DESIGN
+============================================= */
+
+@media (max-width: 1200px) {
+
+    .dispatch-layout {
+
+        grid-template-columns:
+            minmax(240px, 300px)
+            minmax(0, 1fr);
+
+    }
+
+    .responder-card {
+
+        gap: 8px;
+
+    }
+
+    .responder-availability {
+
+        font-size: 11px;
+
+    }
+
+    .exception-actions .btn {
+
+        min-width: 170px;
+
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .dispatch-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .dispatch-heading {
+
+        align-items: flex-start;
+
+    }
+
+}
+
+@media (max-width: 540px) {
+
+    .dispatch-heading {
+
+        flex-direction: column;
+
+        gap: 12px;
+
+    }
+
+    .dispatch-heading .btn {
+
+        width: 100%;
+
+    }
+
+    .dispatch-layout .queue-panel,
+    .dispatch-layout .detail-panel {
+
+        padding: 14px;
+
+    }
+
+    .responder-card {
+
+        flex-wrap: wrap;
+
+    }
+
+    .responder-information strong {
+
+        font-size: 12px;
+
+    }
+
+    .receiving-card {
+
+        flex-wrap: wrap;
+
+    }
+
+    .dispatch-actions .btn {
+
+        flex-grow: 1;
+
+    }
+
+    .exception-actions .btn {
+
+        min-width: 0;
+
+        width: 100%;
+
+    }
+
+    .mission-exceptions {
+
+        padding: 16px;
+
+    }
+
+}

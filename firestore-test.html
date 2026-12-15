@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firestore Connection Check | SafeZone</title>
+  <link rel="stylesheet" href="module-placeholder.css">
+</head>
+<body>
+  <main>
+    <span class="eyebrow">SafeZone · Firebase</span>
+    <h1>Firestore connection check</h1>
+    <p>Click the button to write a temporary test document, read it back, and try to delete it.</p>
+    <p>Before running, replace <code>YOUR_API_KEY</code> and <code>YOUR_APP_ID</code> in <code>firebase.js</code> with your Firebase web app config.</p>
+    <button id="runCheck" type="button">Run connection check</button>
+    <button id="addExample" type="button">Save my user profile</button>
+    <pre id="result" role="status" aria-live="polite">Ready. No database request has been sent.</pre>
+    <p>The profile button saves to <code>users/{your-auth-uid}</code> and leaves its admin role unchanged.</p>
+    <nav><a href="dashboard.html">Dashboard</a><a href="index.html">Sign in</a></nav>
+  </main>
+  <script type="module" src="firestore-test.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #424b32;
+  --sidebar: #353e2d;
+  --background: #faf9f5;
+  --surface: #fff;
+  --border: #d4d5ca;
+  --ink: #252820;
+  --muted: #626659;
+  --font: 'IBM Plex Sans', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  color: var(--ink);
+  background: var(--background);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+main {
+  width: min(100%, 720px);
+  padding: clamp(26px, 5vw, 42px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 28px rgb(37 40 32 / 7%);
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 10px 0 12px;
+  color: var(--primary);
+  font-size: clamp(26px, 5vw, 34px);
+  line-height: 1.2;
+}
+
+p { margin: 10px 0; color: var(--muted); }
+code { color: var(--primary); font-family: Consolas, monospace; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+nav a:hover { border-color: var(--primary); background: #f2f3eb; }
+
+#runCheck,
+#addExample {
+  margin-top: 14px;
+  padding: 10px 15px;
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#runCheck:hover,
+#addExample:hover { background: var(--sidebar); }
+#runCheck:disabled,
+#addExample:disabled { cursor: wait; opacity: .65; }
+
+#result {
+  margin: 16px 0 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--ink);
+  font: 13px/1.55 Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  body { padding: 16px 12px; }
+  main { padding: 24px 20px; }
+  nav { gap: 8px; }
+}

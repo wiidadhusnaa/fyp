@@ -1,0 +1,1380 @@
+:root {
+
+    color-scheme: dark;
+
+    --canvas: #252820;
+    --panel: #353E2D;
+    --input: #292F25;
+
+    --border: #596247;
+
+    --ink: #FAF9F5;
+    --muted: #AEB6A0;
+    --accent: #D9DFB9;
+
+    --button: #D9DFB9;
+    --button-ink: #252820;
+
+    --control: #424B32;
+
+    --warning: #EACB95;
+    --error: #F2B8B4;
+
+    --font: 'IBM Plex Sans', Arial, sans-serif;
+
+}
+
+
+/* ==========================================
+   02. LIGHT MODE
+========================================== */
+
+:root[data-theme="light"] {
+
+    color-scheme: light;
+
+    --canvas: #E9E6DC;
+    --panel: #FAF9F5;
+    --input: #FFFFFF;
+
+    --border: #D4D5CA;
+
+    --ink: #252820;
+    --muted: #626659;
+    --accent: #424B32;
+
+    --button: #424B32;
+    --button-ink: #FFFFFF;
+
+    --control: #D9DFB9;
+
+    --warning: #916523;
+    --error: #A92D32;
+
+}
+
+
+/* ==========================================
+   03. GLOBAL RESET
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+body {
+
+    background: var(--canvas);
+    color: var(--ink);
+
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.3;
+
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+button:focus-visible,
+input:focus-visible {
+
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   04. MAIN PAGE LAYOUT
+========================================== */
+
+.page {
+
+    position: relative;
+    isolation: isolate;
+
+    min-height: max(900px, 100dvh);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    padding: 26px 48px 29px;
+
+}
+
+
+/* ==========================================
+   05. CONTOUR BACKGROUND ARTWORK
+========================================== */
+
+.artwork {
+
+    position: absolute;
+    z-index: -1;
+
+    pointer-events: none;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    top: 70px;
+
+    width: 1440px;
+    height: 320px;
+
+    overflow: hidden;
+
+    opacity: 0.65;
+
+}
+
+
+/* Fallback artwork when SVG files are unavailable */
+
+.art-fallback {
+
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    background: repeating-radial-gradient(
+
+        ellipse 720px 350px at 50% 115%,
+
+        transparent 0px,
+        transparent 24px,
+        #596247 25px,
+        transparent 26px,
+        transparent 51px
+
+    );
+
+}
+
+
+/* Original Figma Artwork */
+
+.art-original {
+
+    position: absolute;
+    inset: 0;
+
+    display: none;
+
+}
+
+.artwork.loaded .art-original {
+    display: block;
+}
+
+.artwork.loaded .art-fallback {
+    display: none;
+}
+
+.art-original .art-base {
+
+    display: block;
+
+    position: absolute;
+    inset: 0;
+
+    width: 1440px;
+    height: 320px;
+
+}
+
+.art-original .art-curves {
+
+    position: absolute;
+
+    left: -484px;
+    top: -71px;
+
+    width: 2408px;
+    height: 830px;
+
+    mask-image:
+        url('assets/fcdbb32e9e691404.svg');
+
+    mask-position: 484px 71px;
+    mask-repeat: no-repeat;
+    mask-size: 1440px 320px;
+
+}
+
+.art-curves img {
+
+    display: block;
+
+    width: 2408px;
+    height: 830px;
+
+}
+
+[data-theme="light"] .artwork {
+    opacity: 0.08;
+}
+
+
+/* ==========================================
+   06. HEADER
+========================================== */
+
+.header {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    min-height: 44px;
+    gap: 20px;
+
+}
+
+
+/* Brand */
+
+.brand {
+
+    display: flex;
+    gap: 10px;
+
+    align-items: flex-start;
+
+}
+
+
+/* ==========================================
+   07. SAFEZONE LEVEL MARK LOGO
+========================================== */
+
+.level-mark {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 4px;
+
+    flex-shrink: 0;
+
+    color: var(--accent);
+
+}
+
+.level-mark span {
+
+    display: block;
+
+    width: 8px;
+
+    background: currentColor;
+
+}
+
+.level-mark span:nth-child(1) {
+    height: 30px;
+}
+
+.level-mark span:nth-child(2) {
+    height: 20px;
+}
+
+.level-mark span:nth-child(3) {
+    height: 10px;
+}
+
+.brand .level-mark {
+
+    margin-top: 5px;
+    width: 34px;
+
+}
+
+
+/* Brand Typography */
+
+.brand-name {
+
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 31px;
+
+}
+
+.brand-caption {
+
+    font-size: 10px;
+    font-weight: 500;
+
+    color: var(--muted);
+
+    line-height: 13px;
+
+}
+
+
+/* ==========================================
+   08. HEADER CONTROLS
+========================================== */
+
+.header-controls {
+
+    width: 300px;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.jurisdiction {
+
+    font-size: 12px;
+    font-weight: 500;
+
+    color: var(--muted);
+
+}
+
+.theme-toggle {
+
+    width: 135px;
+    height: 40px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: var(--control);
+    color: var(--accent);
+
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+
+/* ==========================================
+   09. HERO SECTION
+========================================== */
+
+.hero {
+
+    height: 240px;
+
+    margin-top: 32px;
+
+    text-align: center;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    flex-direction: column;
+
+    padding-top: 8px;
+
+}
+
+
+/* Large Hero Level Mark */
+
+.hero .level-mark {
+
+    gap: 8px;
+
+    width: 58px;
+    height: 55px;
+
+}
+
+.hero .level-mark span {
+    width: 14px;
+}
+
+.hero .level-mark span:nth-child(1) {
+    height: 52px;
+}
+
+.hero .level-mark span:nth-child(2) {
+    height: 35px;
+}
+
+.hero .level-mark span:nth-child(3) {
+    height: 18px;
+}
+
+
+/* Hero Small Heading */
+
+.eyebrow {
+
+    font-size: 12px;
+    font-weight: 500;
+
+    color: var(--accent);
+
+    letter-spacing: 2.8px;
+
+    margin-top: 19px;
+
+}
+
+
+/* Hero Main Heading */
+
+.hero h1 {
+
+    font-size: 56px;
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    margin-top: 14px;
+
+}
+
+
+/* Hero Description */
+
+.hero-subtitle {
+
+    font-size: 18px;
+
+    color: var(--muted);
+
+    margin-top: 5px;
+
+}
+
+
+/* ==========================================
+   10. AUTHENTICATION CONSOLE
+========================================== */
+
+.auth-card {
+
+    width: 740px;
+    max-width: 100%;
+
+    margin: 8px auto 0;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: 24px 31px 10px;
+
+    position: relative;
+
+    min-height: 344px;
+
+}
+
+
+/* Super Admin Access Label */
+
+.access-label {
+
+    font-size: 12px;
+    font-weight: 500;
+
+    color: var(--muted);
+
+    line-height: 16px;
+
+}
+
+
+/* Welcome Heading */
+
+.auth-card h2 {
+
+    font-size: 34px;
+    font-weight: 600;
+
+    line-height: 44px;
+
+    margin-top: 7px;
+
+}
+
+
+/* Login Description */
+
+.description {
+
+    font-size: 15px;
+
+    color: var(--muted);
+
+    line-height: 20px;
+
+    margin-top: 3px;
+
+}
+
+
+/* EOC Access Mark */
+
+.access-mark {
+
+    position: absolute;
+
+    right: 31px;
+    top: 27px;
+
+    display: grid;
+    place-items: center;
+
+    width: 56px;
+    height: 48px;
+
+    background: var(--control);
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    color: var(--accent);
+
+}
+
+
+/* ==========================================
+   11. FORM LAYOUT
+========================================== */
+
+.fields {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-top: 22px;
+
+}
+
+.field {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+
+}
+
+
+/* Form Labels */
+
+.field label {
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--accent);
+
+    line-height: 18px;
+
+}
+
+
+/* Input Fields */
+
+.field input {
+
+    height: 48px;
+    width: 100%;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background: var(--input);
+    color: var(--ink);
+
+    font-size: 14px;
+
+    padding: 0 13px;
+
+    min-width: 0;
+
+}
+
+.field input::placeholder {
+
+    color: var(--muted);
+
+    opacity: 1;
+
+}
+
+.field input[aria-invalid="true"] {
+
+    border-color: var(--error);
+
+}
+
+
+/* ==========================================
+   12. PASSWORD VISIBILITY CONTROL
+========================================== */
+
+.password-wrap {
+
+    position: relative;
+
+}
+
+.password-wrap input {
+
+    padding-right: 72px;
+
+}
+
+.show-password {
+
+    position: absolute;
+
+    right: 4px;
+    top: 4px;
+
+    height: 40px;
+    width: 59px;
+
+    background: transparent;
+
+    color: var(--accent);
+
+    border: 0;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+}
+
+
+/* ==========================================
+   13. ACCOUNT OPTIONS
+========================================== */
+
+.options {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 13px;
+
+    min-height: 17px;
+
+    font-size: 13px;
+
+}
+
+
+/* Remember Me */
+
+.remember {
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--muted);
+
+    cursor: pointer;
+
+}
+
+.remember input {
+
+    appearance: none;
+
+    width: 10px;
+    height: 10px;
+
+    border: 1px solid var(--muted);
+
+    margin: 0;
+
+    border-radius: 0;
+
+    background: transparent;
+
+    display: grid;
+    place-items: center;
+
+    cursor: pointer;
+
+}
+
+.remember input:checked {
+
+    background: var(--accent);
+    border-color: var(--accent);
+
+}
+
+.remember input:checked::after {
+
+    content: '✓';
+
+    font-size: 9px;
+    line-height: 1;
+
+    color: var(--canvas);
+
+}
+
+
+/* Forgot Password */
+
+.text-button {
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--accent);
+
+    padding: 0;
+
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+.text-button:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* ==========================================
+   14. SIGN-IN BUTTON
+========================================== */
+
+.primary-button {
+
+    width: 100%;
+    height: 50px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: var(--button);
+    color: var(--button-ink);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    margin-top: 11px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.primary-button:hover {
+
+    filter: brightness(0.94);
+
+}
+
+
+/* ==========================================
+   15. AUTHENTICATION NOTICES
+========================================== */
+
+.auth-notice {
+
+    font-size: 12px;
+
+    color: var(--warning);
+
+    margin-top: 13px;
+
+    line-height: 16px;
+
+}
+
+
+/* Form Validation Messages */
+
+.message {
+
+    font-size: 13px;
+
+    color: var(--error);
+
+    margin-top: 12px;
+
+    line-height: 1.5;
+
+}
+
+.message.success {
+
+    color: var(--accent);
+
+}
+
+
+/* ==========================================
+   16. OPERATIONAL PILLARS
+========================================== */
+
+.pillars {
+
+    width: 740px;
+    max-width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 40px;
+
+    margin: 30px auto 0;
+
+    height: 86px;
+
+    align-items: center;
+
+    text-align: center;
+
+}
+
+.pillar {
+
+    height: 76px;
+
+    padding-top: 8px;
+
+}
+
+.pillar h3 {
+
+    font-size: 19px;
+    font-weight: 600;
+
+    line-height: 25px;
+
+}
+
+.pillar p {
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+    margin-top: 7px;
+
+}
+
+
+/* ==========================================
+   17. FOOTER
+========================================== */
+
+.footer {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr 1fr;
+
+    gap: 12px;
+
+    align-items: center;
+
+    border-top: 1px solid var(--border);
+
+    padding-top: 20px;
+
+    margin-top: 24px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 500;
+
+    line-height: 15px;
+
+}
+
+.footer p:nth-child(2) {
+
+    text-align: center;
+
+}
+
+.footer p:last-child {
+
+    text-align: right;
+
+}
+
+.bottom-space {
+
+    flex: 1;
+
+}
+
+
+/* ==========================================
+   18. PASSWORD RECOVERY DIALOG
+========================================== */
+
+dialog {
+
+    width: 540px;
+
+    max-width: calc(100% - 32px);
+
+    background: var(--panel);
+    color: var(--ink);
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    padding: 28px;
+
+    margin: auto;
+
+}
+
+dialog::backdrop {
+
+    background: rgba(0, 0, 0, 0.60);
+
+}
+
+
+/* Dialog Header */
+
+.dialog-heading {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+}
+
+.dialog-heading h2 {
+
+    font-size: 25px;
+    font-weight: 600;
+
+}
+
+
+/* Close Button */
+
+.close-button {
+
+    width: 34px;
+    height: 34px;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: var(--control);
+    color: var(--accent);
+
+    font-size: 22px;
+
+}
+
+
+/* Dialog Description */
+
+.dialog-description {
+
+    margin: 12px 0 22px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+
+/* Dialog Action Buttons */
+
+.dialog-actions {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+}
+
+.secondary-button {
+
+    padding: 12px 18px;
+
+    border: 1px solid var(--border);
+
+    background: var(--input);
+
+    color: var(--accent);
+
+    border-radius: 8px;
+
+}
+
+.dialog-actions .primary-button {
+
+    width: auto;
+
+    padding: 0 20px;
+
+    margin: 0;
+
+    height: 44px;
+
+}
+
+
+/* ==========================================
+   19. LOADING ANIMATION
+========================================== */
+
+.spinner {
+
+    width: 16px;
+    height: 16px;
+
+    border: 2px solid currentColor;
+
+    border-right-color: transparent;
+
+    border-radius: 50%;
+
+    animation: spin 0.8s linear infinite;
+
+}
+
+@keyframes spin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* ==========================================
+   20. TABLET RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 800px) {
+
+    .page {
+
+        min-height: 100dvh;
+
+        padding: 22px 24px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 44px;
+
+    }
+
+    .hero {
+
+        height: auto;
+
+        padding-bottom: 22px;
+
+        margin-top: 40px;
+
+    }
+
+    .auth-card {
+
+        margin-top: 10px;
+
+    }
+
+    .pillars {
+
+        gap: 14px;
+
+    }
+
+    .header-controls {
+
+        width: auto;
+
+    }
+
+    .jurisdiction {
+
+        display: none;
+
+    }
+
+    .artwork {
+
+        top: 60px;
+
+    }
+
+    .footer {
+
+        margin-top: 20px;
+
+    }
+
+    .bottom-space {
+
+        min-height: 12px;
+
+    }
+
+}
+
+
+/* ==========================================
+   21. MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 540px) {
+
+    .page {
+
+        padding: 18px 16px 20px;
+
+    }
+
+    .brand-name {
+
+        font-size: 22px;
+
+    }
+
+    .brand-caption {
+
+        font-size: 9px;
+
+    }
+
+    .theme-toggle {
+
+        width: 98px;
+
+    }
+
+    .hero {
+
+        margin-top: 30px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 36px;
+
+        line-height: 1.15;
+
+    }
+
+    .hero-subtitle {
+
+        font-size: 15px;
+
+        margin-top: 12px;
+
+    }
+
+    .eyebrow {
+
+        font-size: 10px;
+
+        letter-spacing: 1.7px;
+
+    }
+
+    .auth-card {
+
+        padding: 24px 20px 18px;
+
+        min-height: 0;
+
+    }
+
+    .auth-card h2 {
+
+        font-size: 29px;
+
+        line-height: 38px;
+
+    }
+
+    .access-mark {
+
+        width: 42px;
+        height: 38px;
+
+        right: 20px;
+        top: 20px;
+
+    }
+
+    .fields {
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+        margin-top: 20px;
+
+    }
+
+    .description {
+
+        max-width: 95%;
+
+    }
+
+    .options {
+
+        flex-wrap: wrap;
+
+    }
+
+    .pillars {
+
+        height: auto;
+
+        gap: 8px;
+
+        margin-top: 24px;
+
+    }
+
+    .pillar {
+
+        height: auto;
+
+        padding: 0;
+
+    }
+
+    .pillar h3 {
+
+        font-size: 15px;
+
+    }
+
+    .pillar p {
+
+        font-size: 11px;
+
+        margin-top: 5px;
+
+    }
+
+    .footer {
+
+        font-size: 10px;
+
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+        padding-top: 16px;
+
+    }
+
+    .footer p:last-child {
+
+        text-align: center;
+
+    }
+
+}
+
+
+/* ==========================================
+   22. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+}

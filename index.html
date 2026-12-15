@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+          content="SafeZone authorised administrator login">
+
+    <title>SafeZone | Emergency Operations Centre</title>
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- External CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- ==================================
+             BACKGROUND ARTWORK
+        =================================== -->
+
+        <div class="artwork"
+             id="artwork"
+             aria-hidden="true">
+
+            <div class="art-fallback"></div>
+
+            <div class="art-original">
+
+                <img
+                    class="art-base"
+                    id="artBase"
+                    src="assets/3984ccc7e83e187a.svg"
+                    alt=""
+                >
+
+                <div class="art-curves">
+
+                    <img
+                        id="artCurves"
+                        src="assets/cf4f7eef7e4836d7.svg"
+                        alt=""
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================
+             HEADER
+        =================================== -->
+
+        <header class="header">
+
+            <div class="brand">
+
+                <div class="level-mark"
+                     aria-hidden="true">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <div class="brand-content">
+
+                    <p class="brand-name">
+                        SafeZone
+                    </p>
+
+                    <p class="brand-caption">
+                        EMERGENCY OPERATIONS
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Header Controls -->
+
+            <div class="header-controls">
+
+                <p class="jurisdiction">
+                    EOC / MALAYSIA
+                </p>
+
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-pressed="false">
+
+                    Light mode
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==================================
+             MAIN CONTENT
+        =================================== -->
+
+        <main>
+
+            <!-- HERO SECTION -->
+
+            <section class="hero"
+                     aria-labelledby="heroTitle">
+
+                <div class="level-mark"
+                     aria-hidden="true">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <p class="eyebrow">
+                    EMERGENCY OPERATIONS CENTRE
+                </p>
+
+                <h1 id="heroTitle">
+                    Coordination in motion.
+                </h1>
+
+                <p class="hero-subtitle">
+                    Prepared for the moments that matter.
+                </p>
+
+            </section>
+
+
+            <!-- ==================================
+                 AUTHENTICATION CONSOLE
+            =================================== -->
+
+            <section class="auth-card"
+                     aria-labelledby="welcomeTitle">
+
+                <p class="access-label">
+                    SUPER ADMIN / ACCESS
+                </p>
+
+                <h2 id="welcomeTitle">
+                    Welcome back.
+                </h2>
+
+                <p class="description">
+                    Sign in to your authorised SafeZone workspace.
+                </p>
+
+                <div class="access-mark"
+                     aria-hidden="true">
+
+                    EOC
+
+                </div>
+
+
+                <!-- LOGIN FORM -->
+
+                <form id="loginForm" method="post" novalidate>
+
+                    <div class="fields">
+
+                        <!-- Email Address -->
+
+                        <div class="field">
+
+                            <label for="email">
+                                Email address
+                            </label>
+
+                            <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                autocomplete="username"
+                                placeholder="admin@example.com"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Password -->
+
+                        <div class="field">
+
+                            <label for="password">
+                                Password
+                            </label>
+
+                            <div class="password-wrap">
+
+                                <input
+                                    id="password"
+                                    name="password"
+                                    type="password"
+                                    autocomplete="current-password"
+                                    placeholder="Enter password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="show-password"
+                                    id="showPassword"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+
+                                    Show
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACCOUNT OPTIONS -->
+
+                    <div class="options">
+
+                        <label class="remember">
+
+                            <input
+                                type="checkbox"
+                                id="rememberMe"
+                            >
+
+                            Remember me
+
+                        </label>
+
+                        <button
+                            type="button"
+                            class="text-button"
+                            id="forgotPassword">
+
+                            Forgot password?
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- LOGIN MESSAGE -->
+
+                    <p
+                        id="loginMessage"
+                        class="message"
+                        role="status"
+                        aria-live="polite"
+                        hidden>
+                    </p>
+
+
+                    <!-- SIGN IN BUTTON -->
+
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="primary-button">
+
+                        <span
+                            class="spinner"
+                            id="loginSpinner"
+                            hidden
+                            aria-hidden="true">
+                        </span>
+
+                        <span id="loginButtonText">
+                            Enter command centre
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- AUTHENTICATION STATUS -->
+
+                <p class="auth-notice"
+                   id="authNotice">
+
+                    Prototype only • Authentication not connected
+
+                </p>
+
+            </section>
+
+
+            <!-- ==================================
+                 OPERATIONAL PILLARS
+            =================================== -->
+
+            <section class="pillars"
+                     aria-label="SafeZone operational pillars">
+
+                <div class="pillar">
+
+                    <h3>Observe</h3>
+
+                    <p>Incident intelligence</p>
+
+                </div>
+
+                <div class="pillar">
+
+                    <h3>Coordinate</h3>
+
+                    <p>Relief operations</p>
+
+                </div>
+
+                <div class="pillar">
+
+                    <h3>Respond</h3>
+
+                    <p>Rescue management</p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <div class="bottom-space"></div>
+
+
+        <!-- ==================================
+             FOOTER
+        =================================== -->
+
+        <footer class="footer">
+
+            <p>© 2026 SAFEZONE</p>
+
+            <p>AUTHORISED PERSONNEL ONLY</p>
+
+            <p>SHAH ALAM, MALAYSIA</p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- ==================================
+         PASSWORD RECOVERY DIALOG
+    =================================== -->
+
+    <dialog id="recoveryDialog"
+            aria-labelledby="recoveryTitle">
+
+        <div class="dialog-heading">
+
+            <h2 id="recoveryTitle">
+                Password recovery
+            </h2>
+
+            <button
+                type="button"
+                class="close-button"
+                id="closeRecovery"
+                aria-label="Close password recovery">
+
+                &times;
+
+            </button>
+
+        </div>
+
+        <p class="dialog-description">
+
+            Enter your registered SafeZone email address
+            to request a password reset link.
+
+        </p>
+
+
+        <form id="recoveryForm" novalidate>
+
+            <div class="field">
+
+                <label for="recoveryEmail">
+                    Email address
+                </label>
+
+                <input
+                    id="recoveryEmail"
+                    type="email"
+                    placeholder="admin@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+            <p
+                class="message"
+                id="recoveryMessage"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </p>
+
+
+            <div class="dialog-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="cancelRecovery">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="resetButton">
+
+                    Send reset link
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- External JavaScript -->
+
+    <script type="module" src="login.js"></script>
+
+</body>
+
+</html>
