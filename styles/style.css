@@ -222,7 +222,7 @@ input:focus-visible {
     height: 830px;
 
     mask-image:
-        url('assets/fcdbb32e9e691404.svg');
+        url('../assets/fcdbb32e9e691404.svg');
 
     mask-position: 484px 71px;
     mask-repeat: no-repeat;
