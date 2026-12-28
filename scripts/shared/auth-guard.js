@@ -8,10 +8,13 @@ async function requireSuperAdmin() {
   try {
     if (!isFirebaseConfigComplete) throw new Error('Firebase is not configured');
 
+    const authLoading = document.getElementById('authLoading');
+    if (authLoading) authLoading.textContent = 'Restoring your Firebase sign-in…';
     await auth.authStateReady();
     const user = auth.currentUser;
     if (!user) throw new Error('Sign-in required');
 
+    if (authLoading) authLoading.textContent = 'Checking your Firestore administrator profile…';
     const profile = await getDoc(doc(db, 'users', user.uid));
     if (
       !profile.exists()
@@ -22,15 +25,23 @@ async function requireSuperAdmin() {
       throw new Error('Administrator access required');
     }
 
+    // Expose the already-verified profile to shared UI components without
+    // creating another Firebase listener or repeating the privileged query.
+    window.safeZoneAdministratorProfile = profile.data();
+
     onAuthStateChanged(auth, currentUser => {
       if (!currentUser) window.location.replace('index.html');
     });
 
-    document.documentElement.style.visibility = '';
+    const appLayout = document.getElementById('appLayout');
+    if (appLayout) appLayout.hidden = false;
+    if (authLoading) authLoading.hidden = true;
+    return user;
   } catch (error) {
     console.warn('SafeZone page access denied:', error.code || error.message);
     window.location.replace('index.html');
+    return null;
   }
 }
 
-requireSuperAdmin();
+window.safeZoneAccessReady = requireSuperAdmin();

@@ -1,0 +1,1119 @@
+
+/* ==================================================
+   SAFEZONE — ANALYTICS & REPORTS
+   FIELDWORK / AXIS CENTRAL
+================================================== */
+
+@import url("verification.css");
+
+/* ==================================================
+   1. DESIGN TOKENS
+================================================== */
+
+:root {
+    --primary: #424b32;
+    --sidebar: #353e2d;
+    --accent: #d9dfb9;
+    --secondary: #e9e6dc;
+    --background: #faf9f5;
+    --surface: #ffffff;
+    --border: #d4d5ca;
+    --text: #252820;
+    --muted: #626659;
+
+    --analytics-green: #34734b;
+    --analytics-olive: #424b32;
+    --analytics-sage: #84936b;
+    --analytics-gray: #626659;
+    --analytics-red: #b62b30;
+    --analytics-amber: #986a24;
+    --analytics-yellow: #eab308;
+
+    --radius: 9px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 13px;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--analytics-sage);
+    outline-offset: 3px;
+}
+
+.text-success {
+    color: var(--analytics-green) !important;
+}
+
+.helper-text {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.form-error {
+    color: var(--analytics-red);
+    font-size: 12px;
+}
+
+.form-error:empty {
+    display: none;
+}
+
+/* ==================================================
+   2. MAIN PAGE
+================================================== */
+
+.analytics-content {
+    width: 100%;
+    max-width: 1500px;
+    min-width: 0;
+    padding: 22px 30px;
+}
+
+.analytics-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.analytics-heading h2 {
+    margin: 0 0 5px;
+    font-size: 28px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.analytics-heading p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.analytics-heading .btn {
+    flex-shrink: 0;
+}
+
+.panel {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+/* ==================================================
+   3. BUTTONS
+================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 10px 13px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
+    transition: background 0.15s ease;
+}
+
+.btn-primary {
+    color: #ffffff;
+    background: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--sidebar);
+}
+
+.btn-secondary {
+    color: var(--primary);
+    background: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #dcdfd1;
+}
+
+/* ==================================================
+   4. REPORTING FILTERS
+================================================== */
+
+.reporting-filters {
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns:
+        1.05fr
+        0.95fr
+        1fr
+        1.1fr
+        auto;
+    align-items: end;
+    gap: 12px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.filter-field label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.filter-field select,
+.filter-field input {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 12px;
+    border: 1px solid #c7cdb7;
+    border-radius: 6px;
+    color: var(--text);
+    background: var(--surface);
+    font-size: 13px;
+}
+
+.filter-field select:hover,
+.filter-field input:hover {
+    border-color: var(--analytics-sage);
+}
+
+.reset-button {
+    min-height: 36px;
+    margin-bottom: 2px;
+    font-weight: 600;
+}
+
+.custom-date-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.data-source-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #eeeee7;
+}
+
+.data-source-control {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.data-source-control label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.data-source-control select {
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--background);
+    color: var(--primary);
+    font-size: 11px;
+}
+
+#reportingPeriod {
+    font-size: 11px;
+}
+
+/* ==================================================
+   5. KEY PERFORMANCE INDICATORS
+================================================== */
+
+.analytics-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.analytics-kpi {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    min-height: 108px;
+    padding: 16px 15px;
+    transition:
+        border-color 0.15s ease,
+        background 0.15s ease;
+}
+
+.analytics-kpi:hover {
+    border-color: var(--analytics-sage);
+    background: #fdfdf8;
+}
+
+.kpi-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.kpi-value {
+    font-size: 29px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+}
+
+.kpi-description {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+/* ==================================================
+   6. ANALYTICS GRID LAYOUT
+================================================== */
+
+.analytics-top-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.analytics-middle-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.chart-panel,
+.area-panel,
+.category-panel,
+.utilisation-panel,
+.rescue-performance-panel,
+.evacuation-panel {
+    padding: 18px;
+    min-width: 0;
+}
+
+/* ==================================================
+   7. CHART HEADINGS
+================================================== */
+
+.chart-heading {
+    margin-bottom: 14px;
+}
+
+.chart-heading h3 {
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.chart-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.chart-footnote {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 10px 0 0;
+}
+
+/* ==================================================
+   8. CHART CONTAINERS
+================================================== */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.chart-container canvas {
+    display: block;
+}
+
+.incident-chart-container {
+    height: 225px;
+}
+
+.response-chart-container {
+    height: 110px;
+    margin-top: 16px;
+}
+
+.evacuation-chart-container {
+    height: 225px;
+}
+
+.chart-empty {
+    margin: 8px 0 0;
+    padding: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    background: var(--background);
+    border-radius: 6px;
+}
+
+/* ==================================================
+   9. HORIZONTAL BAR CHARTS
+================================================== */
+
+.horizontal-bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.horizontal-bar-item {
+    min-width: 0;
+}
+
+.bar-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.bar-label {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.bar-value {
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.bar-track {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--border);
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 8px;
+    background: var(--analytics-olive);
+    transition: width 0.25s ease;
+}
+
+.bar-fill.olive {
+    background: var(--analytics-olive);
+}
+
+.bar-fill.gray {
+    background: var(--analytics-gray);
+}
+
+.bar-fill.sage {
+    background: var(--analytics-sage);
+}
+
+.bar-fill.amber {
+    background: var(--analytics-amber);
+}
+
+.bar-fill.light {
+    background: #c7cdb7;
+}
+
+.bar-fill.green {
+    background: var(--analytics-green);
+}
+
+.bar-fill.yellow {
+    background: var(--analytics-yellow);
+}
+
+.bar-fill.red {
+    background: var(--analytics-red);
+}
+
+.bar-unknown {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 11px;
+    margin: 4px 0 0;
+}
+
+/* ==================================================
+   10. AREA DISTRIBUTION
+================================================== */
+
+.area-panel .horizontal-bar-list {
+    gap: 8px;
+}
+
+.area-panel .bar-label {
+    font-size: 11px;
+}
+
+.area-panel .bar-value {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.area-panel .bar-track {
+    height: 7px;
+}
+
+.area-panel .chart-footnote {
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+/* ==================================================
+   11. CATEGORY BREAKDOWN
+================================================== */
+
+.category-panel .horizontal-bar-list {
+    gap: 12px;
+}
+
+.category-panel .bar-label-row {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.category-panel .bar-value {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.category-panel .bar-track {
+    height: 9px;
+}
+
+/* ==================================================
+   12. PPS UTILISATION
+================================================== */
+
+.utilisation-panel .horizontal-bar-list {
+    gap: 12px;
+}
+
+.utilisation-panel .bar-label-row {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.utilisation-panel .bar-value {
+    font-size: 11px;
+}
+
+.utilisation-panel .bar-track {
+    height: 9px;
+}
+
+.utilisation-panel .bar-label {
+    font-size: 11px;
+}
+
+/* ==================================================
+   13. RESCUE PERFORMANCE
+================================================== */
+
+.completion-value {
+    display: block;
+    color: var(--analytics-green);
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 700;
+    margin: 4px 0 12px;
+}
+
+.performance-track {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: var(--border);
+    border-radius: 9px;
+}
+
+.performance-fill {
+    width: 0;
+    height: 100%;
+    background: var(--analytics-green);
+    border-radius: 9px;
+    transition: width 0.25s ease;
+}
+
+.completion-label {
+    margin-top: 9px;
+}
+
+.response-metric {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.response-metric strong {
+    color: var(--text);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.response-metric span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ==================================================
+   14. EVACUATION TRENDS
+================================================== */
+
+.evacuation-panel {
+    margin-bottom: 16px;
+}
+
+.evacuation-panel .chart-heading {
+    margin-bottom: 12px;
+}
+
+/* ==================================================
+   15. DATA QUALITY AND DEFINITIONS
+================================================== */
+
+.data-quality-panel {
+    padding: 13px;
+    margin-bottom: 16px;
+    background: var(--secondary);
+    border-radius: var(--radius);
+    color: var(--muted);
+}
+
+.data-quality-panel h3 {
+    margin: 0 0 5px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.data-quality-panel p {
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 3px 0;
+}
+
+.reporting-definitions {
+    padding: 22px 24px;
+}
+
+.reporting-definitions h2 {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 22px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.reporting-definitions p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 0 9px;
+}
+
+.definition-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.definition-actions .btn {
+    min-width: 220px;
+    justify-content: flex-start;
+}
+
+.demo-notice {
+    margin: 14px 0 0;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* ==================================================
+   16. EMPTY STATES
+================================================== */
+
+.analytics-empty {
+    padding: 22px 8px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ==================================================
+   17. MODAL COMPONENTS
+================================================== */
+
+dialog.modal {
+    width: min(560px, calc(100vw - 28px));
+    max-height: 85vh;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    overflow: auto;
+}
+
+dialog::backdrop {
+    background: rgba(25, 30, 20, 0.48);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.close-modal {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    color: var(--primary);
+    background: var(--secondary);
+    border: none;
+    border-radius: 5px;
+}
+
+.modal-body {
+    padding: 20px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.modal-body p {
+    margin: 0 0 10px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 15px 20px;
+    border-top: 1px solid var(--border);
+}
+
+.modal-info {
+    padding: 14px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--background);
+}
+
+.modal-info p:last-child {
+    margin-bottom: 0;
+}
+
+.modal-warning {
+    padding: 12px;
+    border-radius: 6px;
+    background: #f5eddb;
+    color: var(--analytics-amber);
+    font-size: 12px;
+}
+
+.modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+.modal-field label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.modal-field input {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--background);
+    color: var(--text);
+}
+
+.export-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.export-option input {
+    margin-top: 4px;
+    accent-color: var(--primary);
+}
+
+.export-option span {
+    flex: 1;
+}
+
+/* ==================================================
+   18. GLOBAL SEARCH
+================================================== */
+
+.search-result-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.search-result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    background: var(--surface);
+    text-align: left;
+}
+
+.search-result:hover {
+    background: var(--accent);
+}
+
+.search-result strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.search-result small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ==================================================
+   19. TOAST NOTIFICATIONS
+================================================== */
+
+.toast-container {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    max-width: calc(100vw - 40px);
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    font-size: 13px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+}
+
+.toast.error {
+    background: var(--analytics-red);
+}
+
+.toast.warning {
+    background: var(--analytics-amber);
+}
+
+.toast button {
+    margin-left: auto;
+    background: transparent;
+    color: inherit;
+    border: none;
+}
+
+/* ==================================================
+   20. RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 1250px) {
+
+    .analytics-content {
+        padding: 20px;
+    }
+
+    .filter-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .reset-button {
+        justify-self: start;
+    }
+
+    .analytics-middle-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .rescue-performance-panel {
+        grid-column: 1 / -1;
+    }
+
+    .response-chart-container {
+        height: 150px;
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    .analytics-top-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-kpi-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .kpi-value {
+        font-size: 26px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .analytics-middle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rescue-performance-panel {
+        grid-column: auto;
+    }
+
+    .custom-date-fields {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 540px) {
+
+    .analytics-content {
+        padding: 12px;
+    }
+
+    .analytics-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .analytics-heading h2 {
+        font-size: 23px;
+    }
+
+    .analytics-heading .btn {
+        align-self: flex-start;
+    }
+
+    .reporting-filters {
+        padding: 12px;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-kpi-grid {
+        gap: 9px;
+    }
+
+    .analytics-kpi {
+        padding: 12px;
+        min-height: 98px;
+    }
+
+    .kpi-value {
+        font-size: 23px;
+    }
+
+    .chart-panel,
+    .area-panel,
+    .category-panel,
+    .utilisation-panel,
+    .rescue-performance-panel,
+    .evacuation-panel {
+        padding: 14px;
+    }
+
+    .incident-chart-container,
+    .evacuation-chart-container {
+        height: 205px;
+    }
+
+    .reporting-definitions {
+        padding: 15px;
+    }
+
+    .reporting-definitions h2 {
+        font-size: 19px;
+    }
+
+    .definition-actions .btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .toast-container {
+        right: 12px;
+        bottom: 12px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+@media print {
+
+    .sidebar,
+    .topbar,
+    .reporting-filters,
+    .analytics-heading .btn,
+    .definition-actions,
+    .toast-container,
+    dialog {
+        display: none !important;
+    }
+
+    .workspace {
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    .analytics-content {
+        padding: 0;
+        max-width: none;
+    }
+
+    .panel {
+        break-inside: avoid;
+    }
+
+    body {
+        background: white;
+    }
+
+}

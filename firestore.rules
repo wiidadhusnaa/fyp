@@ -28,5 +28,6 @@ service cloud.firestore {
     match /connectionTests/{userId} {
       allow read, write: if signedInAs(userId);
     }
+
   }
 }

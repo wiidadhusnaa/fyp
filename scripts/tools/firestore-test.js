@@ -1,4 +1,4 @@
-import { auth, db, isFirebaseConfigComplete } from './firebase.js';
+import { auth, db, isFirebaseConfigComplete } from '../shared/firebase.js';
 import { doc, setDoc, getDoc, deleteDoc } from 'firebase/firestore';
 
 const button = document.querySelector('#runCheck');

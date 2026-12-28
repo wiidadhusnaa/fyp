@@ -1,0 +1,1494 @@
+
+/* ==================================================
+   SAFEZONE — PPS & STAFF MONITOR
+   07 — FIELDWORK / AXIS CENTRAL
+================================================== */
+
+@import url("verification.css");
+
+/* ==================================================
+   1. DESIGN SYSTEM
+================================================== */
+
+:root {
+    --primary: #424b32;
+    --sidebar: #353e2d;
+    --accent: #d9dfb9;
+    --secondary: #e9e6dc;
+    --background: #faf9f5;
+    --surface: #ffffff;
+    --border: #d4d5ca;
+    --text: #252820;
+    --muted: #626659;
+
+    --pps-green: #34734b;
+    --pps-green-light: #e5efe6;
+    --pps-amber: #986a24;
+    --pps-amber-light: #f5eddb;
+    --pps-red: #b62b30;
+    --pps-red-light: #f5e5e1;
+    --pps-blue: #3c6997;
+    --pps-blue-light: #e5edf5;
+
+    --radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "IBM Plex Sans", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 13px;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #84936b;
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.text-success {
+    color: var(--pps-green) !important;
+}
+
+.text-warning {
+    color: var(--pps-amber) !important;
+}
+
+.text-danger {
+    color: var(--pps-red) !important;
+}
+
+.text-primary {
+    color: var(--primary) !important;
+}
+
+.helper-text {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* ==================================================
+   2. MAIN CONTENT
+================================================== */
+
+.main-content {
+    padding: 24px;
+    min-width: 0;
+}
+
+.page-heading {
+    margin-bottom: 20px;
+}
+
+.page-heading h2 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 5px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    min-width: 0;
+}
+
+.panel h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0;
+}
+
+/* ==================================================
+   3. BUTTONS
+================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 35px;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: background 0.15s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #353e2d;
+}
+
+.btn-secondary {
+    background: var(--secondary);
+    color: var(--primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #dcded0;
+}
+
+/* ==================================================
+   4. MODULE SWITCHER
+================================================== */
+
+.module-switcher {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.module-tab {
+    min-height: 36px;
+    padding: 10px 13px;
+    background: var(--secondary);
+    border: none;
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.module-tab.active {
+    background: var(--accent);
+    font-weight: 600;
+}
+
+.module-tab:hover {
+    background: #ced5b3;
+}
+
+.module-switcher .helper-text {
+    margin-left: 3px;
+}
+
+/* ==================================================
+   5. OPERATIONAL SUMMARY
+================================================== */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 7px;
+    min-height: 100px;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: left;
+}
+
+.summary-card:hover {
+    border-color: #9ca887;
+    background: #fdfdf9;
+}
+
+.summary-card span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.summary-card strong {
+    color: var(--text);
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+/* ==================================================
+   6. ATTENTION REQUIRED BANNER
+================================================== */
+
+.attention-banner {
+    background: var(--pps-amber-light);
+    color: var(--pps-amber);
+    padding: 13px 15px;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+}
+
+.attention-banner strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.attention-banner p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==================================================
+   7. RELIEF CENTRE MASTER-DETAIL LAYOUT
+================================================== */
+
+.pps-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(265px, 354px)
+        minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+}
+
+.centre-directory {
+    padding: 16px;
+    min-width: 0;
+}
+
+.centre-detail {
+    padding: 18px;
+    min-width: 0;
+}
+
+.centre-directory > h3 {
+    margin: 0 0 12px;
+}
+
+/* ==================================================
+   8. SEARCH AND FILTERS
+================================================== */
+
+.search-box {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.search-box input {
+    width: 100%;
+    min-height: 39px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 12px;
+}
+
+.search-box input::placeholder {
+    color: var(--muted);
+}
+
+.status-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 13px;
+}
+
+.tab {
+    padding: 8px 10px;
+    border: none;
+    border-radius: 5px;
+    background: var(--secondary);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.tab.active {
+    background: var(--accent);
+    font-weight: 600;
+}
+
+.tab:hover {
+    background: #ced5b3;
+}
+
+/* ==================================================
+   9. RELIEF CENTRE CARDS
+================================================== */
+
+.centre-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.centre-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-align: left;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.centre-card:hover {
+    background: var(--background);
+    border-color: #84936b;
+}
+
+.centre-card.selected {
+    background: var(--accent);
+    border-color: #b8c49a;
+}
+
+.centre-card-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+}
+
+.centre-meta {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.centre-occupancy-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.centre-staff-summary {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.centre-card-alert {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.centre-card-alert.warning {
+    color: var(--pps-amber);
+}
+
+.centre-card-alert.danger {
+    color: var(--pps-red);
+}
+
+.centre-card-alert.normal {
+    color: var(--pps-green);
+}
+
+.directory-footer {
+    margin-top: 13px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.load-more {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.load-more:hover {
+    background: var(--secondary);
+}
+
+/* ==================================================
+   10. OCCUPANCY PROGRESS BARS
+================================================== */
+
+.capacity-track {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #d4d5ca;
+}
+
+.capacity-track.large {
+    height: 9px;
+    margin-top: 12px;
+}
+
+.capacity-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 10px;
+    background: var(--pps-green);
+    transition: width 0.3s ease;
+}
+
+.capacity-fill.warning {
+    background: var(--pps-amber);
+}
+
+.capacity-fill.danger {
+    background: var(--pps-red);
+}
+
+.capacity-fill.unknown {
+    background: #aaa99c;
+}
+
+/* ==================================================
+   11. SELECTED CENTRE HEADER
+================================================== */
+
+.detail-reference {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.2px;
+}
+
+.centre-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 7px 0 13px;
+}
+
+.centre-heading > div {
+    min-width: 0;
+}
+
+.centre-heading h2 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.centre-heading p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 5px 0 0;
+    line-height: 1.5;
+}
+
+.admission-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.admission-badge.open {
+    background: var(--pps-green-light);
+    color: var(--pps-green);
+}
+
+.admission-badge.restricted {
+    background: var(--pps-amber-light);
+    color: var(--pps-amber);
+}
+
+.admission-badge.closed {
+    background: var(--pps-red-light);
+    color: var(--pps-red);
+}
+
+/* ==================================================
+   12. CENTRE DETAIL NAVIGATION
+================================================== */
+
+.detail-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.detail-tab {
+    padding: 9px 11px;
+    border: none;
+    border-radius: 5px;
+    background: var(--secondary);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.detail-tab.active {
+    background: var(--accent);
+    font-weight: 600;
+}
+
+.detail-tab:hover {
+    background: #ced5b3;
+}
+
+/* ==================================================
+   13. OCCUPANCY AND CAPACITY
+================================================== */
+
+#occupancySection h3 {
+    margin: 0 0 12px;
+}
+
+.occupancy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.occupancy-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.occupancy-stat strong {
+    font-size: 28px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.occupancy-stat small {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* ==================================================
+   14. OFFICIAL PPS CONTACTS
+================================================== */
+
+#officialContacts h3 {
+    margin: 0 0 12px;
+}
+
+.official-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.info-item span {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.info-item strong {
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.contact-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* ==================================================
+   15. STAFF DIRECTORY
+================================================== */
+
+.section-heading-inline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.section-heading-inline h3 {
+    margin: 0;
+}
+
+.staff-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.staff-row {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 1fr)
+        95px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eeeee7;
+}
+
+.staff-row:last-child {
+    border-bottom: none;
+}
+
+.staff-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.staff-name {
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.staff-role,
+.staff-phone {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.staff-duty {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.staff-duty strong {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.staff-duty small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.staff-duty .available,
+.staff-duty .on-duty {
+    color: var(--pps-green);
+}
+
+.staff-duty .on-mission {
+    color: var(--pps-blue);
+}
+
+.staff-duty .off-duty {
+    color: var(--muted);
+}
+
+.staff-action {
+    display: flex;
+    align-items: center;
+}
+
+.staff-action .btn {
+    min-height: 32px;
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+.staff-footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.staff-footer .helper-text {
+    font-size: 11px;
+}
+
+/* ==================================================
+   16. OPERATIONAL ALERTS
+================================================== */
+
+.operational-alerts h3 {
+    margin: 0 0 8px;
+}
+
+.alert-description {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--pps-amber);
+    margin: 0 0 7px;
+}
+
+.operational-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 11px;
+}
+
+.staff-ownership {
+    margin-top: 12px;
+}
+
+/* ==================================================
+   17. CENTRE INFORMATION
+================================================== */
+
+.centre-information {
+    padding: 20px 24px;
+    margin-top: 12px;
+}
+
+.centre-information h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 12px;
+}
+
+.centre-information p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 0 8px;
+}
+
+.information-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 13px;
+}
+
+.information-actions .btn {
+    min-width: 215px;
+    justify-content: flex-start;
+    padding: 11px 13px;
+}
+
+.demo-notice {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 13px 0;
+}
+
+/* ==================================================
+   18. SUPPLY MONITORING
+================================================== */
+
+.supply-panel {
+    padding: 20px;
+}
+
+.supply-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.supply-panel-heading h2 {
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0 0 5px;
+}
+
+.supply-panel-heading p {
+    margin: 0;
+}
+
+.supply-filters {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 1.4fr)
+        minmax(140px, 1fr)
+        minmax(140px, 1fr)
+        auto;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.form-field label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.supply-filters input,
+.supply-filters select {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 12px;
+}
+
+.supply-filters .btn {
+    min-height: 40px;
+}
+
+/* ==================================================
+   19. SUPPLY MONITORING TABLE
+================================================== */
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.supply-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.supply-table thead {
+    background: var(--background);
+}
+
+.supply-table th {
+    padding: 13px 11px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.supply-table td {
+    padding: 15px 11px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.supply-table tbody tr:hover {
+    background: #fbfbf7;
+}
+
+.supply-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.supply-item-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.supply-item-category,
+.stock-threshold {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.stock-quantity {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stock-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.stock-badge.sufficient {
+    background: var(--pps-green-light);
+    color: var(--pps-green);
+}
+
+.stock-badge.low-stock {
+    background: var(--pps-amber-light);
+    color: var(--pps-amber);
+}
+
+.stock-badge.critical,
+.stock-badge.out-of-stock {
+    background: var(--pps-red-light);
+    color: var(--pps-red);
+}
+
+.stock-badge.unknown {
+    background: var(--secondary);
+    color: var(--muted);
+}
+
+.overdue-label {
+    display: block;
+    margin-top: 5px;
+    color: var(--pps-amber);
+    font-size: 11px;
+}
+
+/* ==================================================
+   20. TABLE PAGINATION
+================================================== */
+
+.supply-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ==================================================
+   21. CRITICAL SUPPLY NEEDS
+================================================== */
+
+.critical-needs-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 16px;
+    padding: 18px;
+}
+
+.critical-needs-panel h3 {
+    margin: 0 0 5px;
+}
+
+.critical-needs-panel p {
+    margin: 0;
+}
+
+.critical-needs-panel .btn {
+    flex-shrink: 0;
+}
+
+/* ==================================================
+   22. EMPTY STATES
+================================================== */
+
+.queue-empty,
+.empty-state {
+    text-align: center;
+    padding: 25px 15px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.empty-state i {
+    font-size: 29px;
+    color: #9ca887;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    color: var(--primary);
+    margin: 5px 0;
+}
+
+/* ==================================================
+   23. MODAL WINDOWS
+================================================== */
+
+dialog.modal {
+    width: min(550px, calc(100vw - 30px));
+    max-height: 85vh;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    overflow: auto;
+}
+
+dialog::backdrop {
+    background: rgba(25, 30, 20, 0.48);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.close-modal {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 5px;
+    background: var(--secondary);
+    color: var(--primary);
+}
+
+.modal-body {
+    padding: 20px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.modal-body p {
+    margin: 0 0 10px;
+}
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 15px 20px;
+    border-top: 1px solid var(--border);
+}
+
+.modal-info,
+.contact-detail-box {
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--background);
+}
+
+.contact-detail-box h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.contact-detail-box p:last-child {
+    margin-bottom: 0;
+}
+
+.modal-warning {
+    color: var(--pps-amber);
+    background: var(--pps-amber-light);
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+.modal-field label {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.modal-field input,
+.modal-field select,
+.modal-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.modal-field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.form-error {
+    color: var(--pps-red);
+    font-size: 12px;
+}
+
+/* ==================================================
+   24. STAFF ROSTER MODAL
+================================================== */
+
+.modal-roster-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-roster-row:last-child {
+    border-bottom: none;
+}
+
+.modal-roster-row strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.modal-roster-row small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 3px;
+}
+
+.modal-roster-row .btn {
+    font-size: 11px;
+    min-height: 32px;
+}
+
+/* ==================================================
+   25. OCCUPANCY SUMMARY MODAL
+================================================== */
+
+.occupancy-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.occupancy-modal-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 13px;
+}
+
+.occupancy-modal-card span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.occupancy-modal-card strong {
+    display: block;
+    margin-top: 5px;
+    color: var(--primary);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* ==================================================
+   26. TOAST NOTIFICATIONS
+================================================== */
+
+.toast-container {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    max-width: calc(100vw - 40px);
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    color: white;
+    background: var(--primary);
+    border-radius: 8px;
+    font-size: 13px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.toast.error {
+    background: var(--pps-red);
+}
+
+.toast.warning {
+    background: var(--pps-amber);
+}
+
+.toast button {
+    margin-left: auto;
+    color: inherit;
+    background: transparent;
+    border: none;
+}
+
+/* ==================================================
+   27. RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 1200px) {
+
+    .pps-layout {
+        grid-template-columns:
+            minmax(235px, 300px)
+            minmax(0, 1fr);
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .official-contact-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .supply-filters {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .staff-row {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 0.9fr)
+            80px;
+        gap: 8px;
+    }
+
+    .summary-card {
+        padding: 14px;
+    }
+
+    .summary-card strong {
+        font-size: 24px;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .summary-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .pps-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .centre-heading h2 {
+        font-size: 22px;
+    }
+
+    .staff-row {
+        grid-template-columns:
+            minmax(0, 1.4fr)
+            minmax(0, 1fr)
+            95px;
+    }
+
+}
+
+@media (max-width: 540px) {
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .page-heading h2 {
+        font-size: 23px;
+    }
+
+    .summary-grid {
+        gap: 9px;
+    }
+
+    .summary-card {
+        min-height: 88px;
+        padding: 12px;
+    }
+
+    .summary-card strong {
+        font-size: 22px;
+    }
+
+    .module-switcher {
+        gap: 7px;
+    }
+
+    .module-tab {
+        flex: 1;
+        font-size: 11px;
+    }
+
+    .module-switcher .helper-text {
+        width: 100%;
+        font-size: 11px;
+    }
+
+    .centre-directory,
+    .centre-detail,
+    .supply-panel,
+    .centre-information {
+        padding: 13px;
+    }
+
+    .occupancy-stat strong {
+        font-size: 23px;
+    }
+
+    .official-contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .staff-action {
+        grid-column: 1 / -1;
+    }
+
+    .information-actions .btn {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .supply-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .supply-panel-heading,
+    .critical-needs-panel {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+    }
+
+    .centre-information h2 {
+        font-size: 19px;
+    }
+
+    .toast-container {
+        right: 12px;
+        bottom: 12px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}

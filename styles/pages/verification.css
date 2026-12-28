@@ -40,6 +40,16 @@
     display: none !important;
 }
 
+.auth-loading {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 16px;
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -113,7 +123,6 @@ textarea:focus-visible {
     max-width: 1600px;
     padding: 22px 30px 48px;
 }
-
 
 /* =============================================
    SIDEBAR

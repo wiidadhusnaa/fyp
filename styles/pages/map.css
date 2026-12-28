@@ -342,13 +342,6 @@
     border-radius: 8px;
     overflow: hidden;
 
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-}
-
-.map-viewport.dragging {
-    cursor: grabbing;
 }
 
 .map-viewport.picking-point {
@@ -356,66 +349,51 @@
 }
 
 #operationalMap {
-    display: block;
     width: 100%;
     height: 100%;
 }
 
-#mapScene {
-    transform-origin: 0 0;
-}
-
-
-/* ==========================================
-   10. INTERACTIVE SVG MARKERS
-========================================== */
-
-.svg-marker {
+.map-record-marker {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+    background: var(--marker-color, #365E80);
+    color: #FFFFFF;
+    box-shadow: 0 1px 5px rgb(0 0 0 / 45%);
+    font: 700 10px/1 'IBM Plex Sans', Arial, sans-serif;
     cursor: pointer;
 }
 
-.svg-marker .marker-dot {
-    stroke: #FFFFFF;
-    stroke-width: 2.5;
+.map-record-marker.selected {
+    width: 28px;
+    height: 28px;
+    outline: 3px solid rgb(255 255 255 / 80%);
 }
 
-.svg-marker .marker-label {
-    fill: #FFFFFF;
-    stroke-width: 1;
+.map-record-marker:focus-visible {
+    outline: 3px solid #252820;
+    outline-offset: 2px;
 }
 
-.svg-marker .marker-text {
-    font-family: 'IBM Plex Sans', Arial, sans-serif;
-
-    font-size: 11px;
-    font-weight: 600;
-
-    fill: #252820;
-
-    pointer-events: none;
+.map-load-message {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--surface);
+    color: var(--ink);
+    text-align: center;
+    font-size: 14px;
 }
 
-.svg-marker:hover .marker-label,
-.svg-marker.selected .marker-label {
-    stroke-width: 2;
-}
-
-.svg-marker:focus {
-    outline: none;
-}
-
-.svg-marker:focus .marker-label {
-    stroke-width: 3;
-}
-
-.svg-marker .selection-ring {
-    fill: none;
-    stroke-width: 2;
-    opacity: 0;
-}
-
-.svg-marker.selected .selection-ring {
-    opacity: 1;
+.map-load-message[hidden] {
+    display: none;
 }
 
 

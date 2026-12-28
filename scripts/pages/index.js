@@ -1,5 +1,5 @@
 
-import { auth, db, isFirebaseConfigComplete } from './firebase.js';
+import { auth, db, isFirebaseConfigComplete } from '../shared/firebase.js';
 import * as sdk from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 
