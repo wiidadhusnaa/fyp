@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Teduh helps communities find flood updates, nearby relief centres, and practical safety guidance.">
+  <meta name="theme-color" content="#f5f8f3">
+  <title>Teduh | Community flood support</title>
+  <link rel="stylesheet" href="./styles/pages/home.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Teduh home">
+      <img class="brand-logo" src="./assets/teduh-logo.svg" alt="Teduh community flood support">
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="#updates">Updates</a>
+      <a href="#centres">Relief centres</a>
+      <a href="#preparedness">Safety guides</a>
+      <a class="nav-login" href="login.html">Super Admin <span aria-hidden="true">↗</span></a>
+      <a class="nav-login" href="jkr-login.html">JKR officer sign in</a>
+      <a class="nav-login" href="staff-login.html">Relief staff sign in</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="demo-notice" aria-label="Dummy data information">
+      <span class="demo-dot" aria-hidden="true"></span>
+      <strong>DUMMY DATA</strong>
+      <span>Sample information only—not live alerts or emergency dispatch.</span>
+      <a href="#emergency">Need urgent help? <strong>Call 999</strong></a>
+    </section>
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-icon" aria-hidden="true">✳</span> COMMUNITY FLOOD SUPPORT</p>
+        <h1 id="heroTitle">A calmer way through <em>the rising water.</em></h1>
+        <p class="hero-description">Find nearby relief, check community updates, and keep the next safe step close at hand.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#centres">Find a relief centre <span aria-hidden="true">↗</span></a>
+          <button class="button button-outline" id="reportButton" type="button"><span class="plus-icon" aria-hidden="true">+</span> Share a report</button>
+        </div>
+        <div class="hero-location"><span class="location-pin" aria-hidden="true">⌖</span><span>Shah Alam area <span class="demo-label">dummy location</span></span></div>
+      </div>
+      <aside class="hero-card" aria-label="Emergency contact">
+        <div class="hero-card-top"><span class="round-icon" aria-hidden="true">!</span><span>IN AN EMERGENCY</span></div>
+        <h2>Call for immediate help.</h2>
+        <p>This page uses dummy information and does not send rescue requests. For immediate danger in Malaysia, call emergency services.</p>
+        <a class="emergency-link" href="tel:999">Call 999 <span aria-hidden="true">↗</span></a>
+        <span class="hero-card-note">Emergency services · Malaysia</span>
+      </aside>
+    </section>
+
+    <section class="updates-section" id="updates" aria-labelledby="updatesTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR COMMUNITY, AT A GLANCE</p>
+          <h2 id="updatesTitle">Local situation</h2>
+        </div>
+        <span class="sample-pill"><span aria-hidden="true">●</span> Dummy data</span>
+      </div>
+      <div class="status-banner">
+        <span class="status-icon" aria-hidden="true">✓</span>
+        <div><strong>No verified advisories in this dummy-data preview</strong><p>This is dummy interface content. Check official channels for current conditions.</p></div>
+        <span class="status-updated">DEMO ONLY</span>
+      </div>
+      <div class="overview-grid">
+        <article class="map-card">
+          <div class="map-heading">
+            <div><h3>Relief near you</h3><p>Approximate dummy locations · Shah Alam</p></div>
+            <a href="#centres">View list <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="map-wrap">
+            <div id="reliefMap" class="relief-map" role="img" aria-label="Map showing approximate dummy relief centre locations near Shah Alam"></div>
+            <p class="map-message" id="mapMessage" role="status" hidden></p>
+            <span class="map-demo-tag">DUMMY LOCATIONS</span>
+          </div>
+          <div class="map-legend"><span><i class="legend-dot green"></i> Sample centre</span><span><i class="legend-dot amber"></i> Sample point</span><span class="map-attribution">© OpenStreetMap contributors</span></div>
+        </article>
+        <aside class="quick-card">
+          <div class="quick-card-heading"><span class="quick-icon" aria-hidden="true">⌂</span><div><h3>Relief snapshot</h3><p>Dummy capacity</p></div></div>
+          <div class="capacity-summary"><strong>03</strong><span>dummy centres</span></div>
+          <div class="capacity-meter" aria-label="Illustrative occupancy: 62 percent"><span></span></div>
+          <div class="capacity-labels"><span>Illustrative occupancy</span><strong>62%</strong></div>
+          <p class="quick-disclaimer">Not connected to centre operators. Confirm availability before travelling.</p>
+          <a class="text-link" href="#centres">Explore relief centres <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="centres-section" id="centres" aria-labelledby="centresTitle">
+      <div class="section-heading centres-heading">
+        <div><p class="eyebrow">A PLACE TO GET SUPPORT</p><h2 id="centresTitle">Nearby relief centres</h2><p class="section-intro">Browse fictional examples. Centre status and capacity are not live.</p></div>
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="centreSearch" type="search" placeholder="Search centres" aria-label="Search dummy relief centres"></label>
+      </div>
+      <div class="centre-grid" id="centreList">
+        <article class="centre-card" data-search="dewan komuniti seksyen 7 shah alam">
+          <div class="centre-card-top"><span class="centre-icon">⌂</span><span class="open-tag">SAMPLE</span></div>
+          <h3>Dewan Komuniti Seksyen 7</h3><p class="centre-address">Jalan Kristal, Shah Alam</p>
+          <div class="centre-capacity"><span>Illustrative capacity</span><strong>32 <small>/ 50</small></strong></div>
+          <div class="mini-meter"><span style="width:64%"></span></div>
+          <button class="centre-map-link" type="button" data-centre="Dewan Komuniti Seksyen 7" data-lat="3.0738" data-lng="101.5183">Show on map <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="centre-card" data-search="surau al-hidayah seksyen 9 shah alam">
+          <div class="centre-card-top"><span class="centre-icon">⌂</span><span class="open-tag">SAMPLE</span></div>
+          <h3>Surau Al-Hidayah</h3><p class="centre-address">Persiaran Kayangan, Shah Alam</p>
+          <div class="centre-capacity"><span>Illustrative capacity</span><strong>18 <small>/ 40</small></strong></div>
+          <div class="mini-meter"><span style="width:45%"></span></div>
+          <button class="centre-map-link" type="button" data-centre="Surau Al-Hidayah" data-lat="3.0648" data-lng="101.5035">Show on map <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="centre-card" data-search="sekolah kebangsaan seksyen 6 shah alam">
+          <div class="centre-card-top"><span class="centre-icon">⌂</span><span class="open-tag">SAMPLE</span></div>
+          <h3>Sekolah Kebangsaan Seksyen 6</h3><p class="centre-address">Jalan Pinang, Shah Alam</p>
+          <div class="centre-capacity"><span>Illustrative capacity</span><strong>44 <small>/ 60</small></strong></div>
+          <div class="mini-meter"><span style="width:73%"></span></div>
+          <button class="centre-map-link" type="button" data-centre="Sekolah Kebangsaan Seksyen 6" data-lat="3.0861" data-lng="101.5301">Show on map <span aria-hidden="true">↗</span></button>
+        </article>
+      </div>
+      <p class="empty-centres" id="emptyCentres" hidden>No dummy centres match that search.</p>
+    </section>
+
+    <section class="preparedness-section" id="preparedness" aria-labelledby="preparednessTitle">
+      <div class="preparedness-intro">
+        <p class="eyebrow">PREPARED, TOGETHER</p>
+        <h2 id="preparednessTitle">Small steps can make a safer journey.</h2>
+        <p>Keep essential information ready before water levels rise. These general reminders are not a substitute for local authority instructions.</p>
+        <a class="text-link" href="#emergency">See emergency contacts <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="guide-list">
+        <details open><summary><span class="guide-number">01</span><span><strong>Pack the essentials</strong><small>Medication, water, documents, phone and charger.</small></span><span class="guide-chevron" aria-hidden="true">⌄</span></summary><p>Keep important items together in a waterproof bag. Include supplies for children, older adults, and pets where needed.</p></details>
+        <details><summary><span class="guide-number">02</span><span><strong>Move to safer ground</strong><small>Follow evacuation directions from local authorities.</small></span><span class="guide-chevron" aria-hidden="true">⌄</span></summary><p>Avoid walking or driving through floodwater. If you are told to evacuate, use the route advised by official responders.</p></details>
+        <details><summary><span class="guide-number">03</span><span><strong>Check on your neighbours</strong><small>Make a plan to stay in touch with people nearby.</small></span><span class="guide-chevron" aria-hidden="true">⌄</span></summary><p>Offer help only when it is safe to do so. Contact emergency services if someone is in immediate danger.</p></details>
+      </div>
+    </section>
+
+    <section class="emergency-strip" id="emergency">
+      <div><span class="emergency-strip-icon" aria-hidden="true">!</span><div><p class="eyebrow">IMMEDIATE DANGER?</p><h2>Call Malaysia’s emergency number: 999</h2><p>This dummy-data page cannot contact responders or transmit your location.</p></div></div>
+      <a class="button button-light" href="tel:999">Call 999 <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home" aria-label="Teduh home"><img class="brand-logo" src="./assets/teduh-logo.svg" alt="Teduh community flood support"></a>
+    <p>Dummy-data interface for demonstration · Not an emergency service</p>
+    <a href="login.html">Super Admin sign in <span aria-hidden="true">↗</span></a>
+    <a href="jkr-login.html">JKR officer sign in</a>
+    <a href="staff-login.html">Relief staff sign in</a>
+  </footer>
+
+  <dialog id="reportDialog" class="dialog-card" aria-labelledby="reportTitle">
+    <form id="reportForm">
+      <div class="dialog-heading"><div><p class="eyebrow">COMMUNITY UPDATE</p><h2 id="reportTitle">Share a flood report</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+      <p class="dialog-intro">This preview does not send or save reports. For immediate danger, call 999.</p>
+      <label class="form-field">What are you reporting?
+        <select name="reportType" required><option value="">Choose a report type</option><option>Request rescue (dummy SOS)</option><option>Flooded road</option><option>Rising water</option><option>Blocked route</option><option>Other hazard</option></select>
+      </label>
+      <label class="form-field">Location or nearby landmark<input name="location" type="text" maxlength="120" placeholder="Example: near the community hall" required></label>
+      <label class="form-field">What did you observe?<textarea name="details" maxlength="500" rows="3" placeholder="Share only what is safe to report." required></textarea></label>
+      <p class="form-note">Do not include personal or sensitive information. This is a local dummy-data preview only.</p>
+      <p class="form-result" id="reportResult" role="status" hidden></p>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Cancel</button><button class="button button-outline" type="button" id="markSafeButton" hidden>Mark me safe</button><button class="button button-primary" type="submit">Preview report</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./scripts/pages/home.js"></script>
+</body>
+</html>

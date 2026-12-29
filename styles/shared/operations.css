@@ -14,6 +14,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; }
 .app-header { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 24px; min-height: 74px; padding: 12px clamp(16px, 3vw, 42px); background: #10233d; color: #fff; box-shadow: 0 3px 14px #10233d20; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 174px; text-decoration: none; font-weight: 750; }
+.app-header .brand-logo { display: block; width: 116px; height: 62px; padding: 3px; border-radius: 6px; background: #fff; object-fit: contain; }
 .brand small { display: block; margin-top: 2px; color: #b6c4d5; font-size: 11px; font-weight: 500; }
 .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #2fc6a2; color: #0c2e3a; font-size: 13px; font-weight: 850; }
 .app-header nav { display: flex; flex: 1; align-items: center; flex-wrap: wrap; gap: 4px; }

@@ -13,7 +13,11 @@ if (location.search) {
 ========================================== */
 
 
-const DASHBOARD_URL = 'dashboard.html';
+const ACCESS_ROLE = document.body.dataset.accessRole || 'super_admin';
+const DASHBOARD_URL = ({
+    jkr_officer: 'jkr.html',
+    relief_staff: 'staff.html',
+})[ACCESS_ROLE] || 'dashboard.html';
 
 
 /* ==========================================
@@ -35,54 +39,6 @@ const loginMessage = $('loginMessage');
 const recoveryMessage = $('recoveryMessage');
 
 const recoveryDialog = $('recoveryDialog');
-
-
-/* ==========================================
-   03. BACKGROUND ARTWORK
-========================================== */
-
-async function checkArtwork() {
-
-    const files = [
-
-        '3984ccc7e83e187a.svg',
-
-        'fcdbb32e9e691404.svg',
-
-        'cf4f7eef7e4836d7.svg'
-
-    ];
-
-
-    const checks = await Promise.all(
-
-        files.map(file => new Promise(resolve => {
-
-            const image = new Image();
-
-            image.onload = () => resolve(true);
-
-            image.onerror = () => resolve(false);
-
-            image.src = 'assets/' + file;
-
-        }))
-
-    );
-
-
-    // Use original Figma assets if all are available.
-    // Otherwise retain the CSS background.
-
-    if (checks.every(Boolean)) {
-
-        $('artwork').classList.add('loaded');
-
-    }
-
-}
-
-checkArtwork();
 
 
 /* ==========================================
@@ -417,8 +373,8 @@ function errorText(error) {
 async function isAdmin(user) {
     const profile = await getDoc(doc(db, 'users', user.uid));
     return profile.exists()
-        && profile.data().role === 'super_admin'
-        && profile.data().status !== 'disabled';
+        && profile.data().role === ACCESS_ROLE
+        && profile.data().status === 'active';
 
 }
 
@@ -642,7 +598,10 @@ $('loginForm').addEventListener(
 
                     loginMessage,
 
-                    'Access denied. This portal is restricted to authorised Super Admin accounts.'
+                    ({
+                        jkr_officer: 'Access denied. This portal is restricted to active JKR officer accounts.',
+                        relief_staff: 'Access denied. This portal is restricted to active relief staff accounts.',
+                    })[ACCESS_ROLE] || 'Access denied. This portal is restricted to active Super Admin accounts.'
 
                 );
 

@@ -5,6 +5,27 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == userId;
     }
 
+    function activeSuperAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'super_admin'
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'active';
+    }
+
+    function activeJkrOfficer() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'jkr_officer'
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'active';
+    }
+
+    function activeReliefStaff() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'relief_staff'
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'active';
+    }
+
     match /users/{userId} {
       // Users can read their own profile, including its admin role.
       allow read: if signedInAs(userId);
@@ -27,6 +48,42 @@ service cloud.firestore {
     // The test page can only touch the signed-in user's own temporary test.
     match /connectionTests/{userId} {
       allow read, write: if signedInAs(userId);
+    }
+
+    // The web dashboard prototype is deliberately isolated from production
+    // collections. Only active Super Admins can access records marked as demo.
+    match /sampleOperations/{document=**} {
+      allow read: if activeSuperAdmin();
+      allow create, update: if activeSuperAdmin()
+        && request.resource.data.isSampleData == true;
+      allow delete: if activeSuperAdmin()
+        && resource.data.isSampleData == true;
+    }
+
+    // JKR officers can only manage prototype road records and append audit entries.
+    match /sampleOperations/roads/records/{recordId} {
+      allow read: if activeJkrOfficer();
+      allow create, update: if activeJkrOfficer()
+        && request.resource.data.isSampleData == true;
+      allow delete: if activeJkrOfficer()
+        && resource.data.isSampleData == true;
+    }
+
+    match /sampleOperations/audit/records/{recordId} {
+      allow create: if (activeJkrOfficer() || activeReliefStaff())
+        && request.resource.data.isSampleData == true;
+    }
+
+    // Relief staff can update only dummy logistics and assigned dispatch records.
+    match /sampleOperations/{kind}/records/{recordId} {
+      allow read: if activeReliefStaff()
+        && kind in ['centres', 'supplies', 'dispatch'];
+      allow create, update: if activeReliefStaff()
+        && kind in ['centres', 'supplies', 'dispatch']
+        && request.resource.data.isSampleData == true;
+      allow delete: if activeReliefStaff()
+        && kind in ['centres', 'supplies', 'dispatch']
+        && resource.data.isSampleData == true;
     }
 
   }

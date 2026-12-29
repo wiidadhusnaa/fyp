@@ -1,17 +1,20 @@
 import { auth, db, isFirebaseConfigComplete } from './firebase.js';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import {
   collection,
   doc,
   getDoc,
-  getDocs,
+  onSnapshot,
+  query,
   runTransaction,
   serverTimestamp,
+  where,
 } from 'firebase/firestore';
 
-const SAMPLE_VERSION = 1;
+const SAMPLE_VERSION = 2;
 const SAMPLE_ROOT = 'sampleOperations';
-const SEED_KINDS = ['incidents', 'dispatch', 'broadcasts', 'centres', 'staff', 'supplies', 'accounts'];
+const SEED_KINDS = ['incidents', 'dispatch', 'broadcasts', 'centres', 'staff', 'supplies', 'accounts', 'roads'];
 const ROUTES = [
   ['dashboard', 'Overview', 'dashboard.html'],
   ['map', 'Operations map', 'map.html'],
@@ -21,7 +24,9 @@ const ROUTES = [
   ['pps', 'Relief centres & staff', 'pps.html'],
   ['analytics', 'Analytics', 'analytics.html'],
   ['audit', 'Audit history', 'audit.html'],
-  ['users', 'Sample directory', 'users.html'],
+  ['users', 'User directory', 'users.html'],
+  ['jkr', 'JKR road updates', 'jkr.html'],
+  ['staff', 'Relief staff', 'staff.html'],
 ];
 
 const FIELDS = {
@@ -79,6 +84,15 @@ const FIELDS = {
     ['location', 'Role / area', 'text', false],
     ['description', 'Fictional account note', 'textarea', false],
   ],
+  roads: [
+    ['title', 'Road or route name', 'text', true],
+    ['status', 'Road status', 'text', true],
+    ['priority', 'Severity', 'text', false],
+    ['location', 'Area / nearby landmark', 'text', true],
+    ['description', 'Condition and update notes', 'textarea', false],
+    ['lat', 'Latitude (approx.)', 'number', false],
+    ['lng', 'Longitude (approx.)', 'number', false],
+  ],
 };
 
 const SAMPLE_RECORDS = {
@@ -93,16 +107,20 @@ const SAMPLE_RECORDS = {
     { title: 'Exercise notice A', status: 'Draft', priority: 'Information', location: 'Training area only', message: 'Sample message only. This notice has not been sent to the public.' },
   ],
   centres: [
-    { title: 'Practice relief centre A', status: 'Open (sample)', location: 'Shah Alam training area', occupancy: 12, capacity: 50, lat: 3.0680, lng: 101.5130 },
+    { title: 'Practice relief centre A', status: 'Open (dummy)', location: 'Shah Alam training area', occupancy: 12, capacity: 50, lat: 3.0680, lng: 101.5130 },
   ],
   staff: [
-    { title: 'Practice responder A', status: 'Available (sample)', location: 'Training base', team: 'Practice team 1', phone: '000-000-0000' },
+    { title: 'Practice responder A', status: 'Available (dummy)', location: 'Training base', team: 'Practice team 1', phone: '000-000-0000' },
   ],
   supplies: [
     { title: 'Training water packs', status: 'Sample stock', location: 'Training base', quantity: 24, description: 'Fictional inventory count for interface testing.' },
   ],
   accounts: [
     { title: 'Sample Coordinator', status: 'Sample account', location: 'Training role', description: 'Fictional directory entry; this is not a Firebase login.' },
+  ],
+  roads: [
+    { title: 'Persiaran Kayangan', status: 'Flooded (dummy)', priority: 'High', location: 'Shah Alam training area', description: 'Fictional road report for the JKR dashboard. Verify with official sources before action.', lat: 3.0640, lng: 101.5050 },
+    { title: 'Jalan Kristal', status: 'Open (dummy)', priority: 'Low', location: 'Shah Alam training area', description: 'Fictional road status for interface demonstration.', lat: 3.0735, lng: 101.5190 },
   ],
 };
 
@@ -116,15 +134,20 @@ const config = {
   pps: { title: 'Relief centres & staff', kinds: ['centres', 'staff', 'supplies'] },
   analytics: { title: 'Analytics & reports', kinds: SEED_KINDS },
   audit: { title: 'Audit history', kinds: ['audit'] },
-  users: { title: 'Sample directory', kinds: ['accounts'] },
+  users: { title: 'User directory', kinds: ['accounts'] },
+  jkr: { title: 'JKR road conditions', kinds: ['roads'] },
+  staff: { title: 'Relief staff workspace', kinds: ['centres', 'supplies', 'dispatch'] },
 }[page] || { title: 'Operations overview', kinds: SEED_KINDS };
 
-const state = { data: {}, metadata: null, user: null };
+const state = { data: {}, metadata: null, user: null, subscriptions: [], map: null, markers: [], mapRenderToken: 0 };
 const mount = document.getElementById('appLayout');
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[char]));
-const recordCollection = kind => collection(db, SAMPLE_ROOT, kind, 'records');
+const recordCollection = kind => query(
+  collection(db, SAMPLE_ROOT, kind, 'records'),
+  where('isSampleData', '==', true),
+);
 const recordRef = (kind, id) => doc(db, SAMPLE_ROOT, kind, 'records', id);
 const makeId = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
@@ -142,31 +165,37 @@ function showError(context, error) {
 }
 
 function renderShell() {
-  const links = ROUTES.map(([key, label, href]) =>
+  const availableRoutes = page === 'jkr'
+    ? [['jkr', 'Road updates', 'jkr.html']]
+    : page === 'staff'
+      ? [['staff', 'Staff operations', 'staff.html']]
+      : ROUTES;
+  const links = availableRoutes.map(([key, label, href]) =>
     `<a href="${href}"${key === page ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
   mount.innerHTML = `
     <header class="app-header">
-      <a class="brand" href="dashboard.html"><span class="brand-mark">SZ</span><span>SafeZone <small>Admin workspace</small></span></a>
+      <a class="brand" href="${page === 'jkr' ? 'jkr.html' : page === 'staff' ? 'staff.html' : 'dashboard.html'}"><img class="brand-logo" src="./assets/teduh-logo.svg" alt=""><span><small>${page === 'jkr' ? 'JKR road workspace' : page === 'staff' ? 'Relief staff workspace' : 'Web operations dashboard'}</small></span></a>
       <nav aria-label="Main navigation">${links}</nav>
       <div class="header-actions">
-        <button id="seedButton" class="button button-secondary" type="button">Load / Reset sample data</button>
+        <button id="seedButton" class="button button-secondary" type="button">Load / Reset dummy data</button>
         <button id="signOutButton" class="button button-quiet" type="button">Sign out</button>
       </div>
     </header>
     <main>
-      <div class="sample-banner"><strong>FICTIONAL SAMPLE DATA</strong><span>Nothing here is a live emergency, public broadcast, dispatch, GPS position, staff assignment, or real account.</span></div>
-      <section class="page-heading"><div><p class="eyebrow">SAFEZONE · SAMPLE WORKSPACE</p><h1>${esc(config.title)}</h1><p>Firestore-backed training records. Changes are saved to the configured project only when you submit them.</p></div></section>
+      <div class="sample-banner"><strong>DUMMY DATA</strong><span>Records are fictional dummy data. This dashboard is not connected to a public mobile app or emergency responders.</span></div>
+      <section class="page-heading"><div><p class="eyebrow">TEDUH · WEB OPERATIONS</p><h1>${esc(config.title)}</h1><p>Live Firestore listeners keep dummy records in sync across open admin pages.</p></div></section>
       <div id="pageNotice" class="notice" role="status" aria-live="polite" hidden></div>
       <div class="summary-grid" id="summaryGrid"></div>
       <section class="panel">
-        <div class="panel-heading"><div><h2 id="recordsHeading">Records</h2><p id="recordsHelp">Read, add, update, and remove fictional sample entries.</p></div><div class="table-tools"><input id="recordSearch" type="search" placeholder="Filter records" aria-label="Filter records"></div></div>
+        <div class="panel-heading"><div><h2 id="recordsHeading">${esc(config.title)}</h2><p id="recordsHelp">Manage dummy records for this workspace section.</p></div><div class="table-tools"><input id="recordSearch" type="search" placeholder="Filter records" aria-label="Filter records"></div></div>
         <div class="table-scroll"><table><thead id="tableHead"></thead><tbody id="recordRows"></tbody></table></div>
       </section>
-      <section class="panel" id="mapPanel" hidden><div class="panel-heading"><div><h2>Approximate sample locations</h2><p>Markers are fictional and do not show live GPS positions.</p></div></div><div id="sampleMap" class="sample-map" aria-label="Approximate sample map"></div></section>
-      <section class="panel" id="formPanel"><div class="panel-heading"><div><h2 id="formHeading">Add a sample record</h2><p>Record edits are written to Firestore; no browser storage is used.</p></div></div><form id="recordForm"><input type="hidden" name="recordId"><label class="form-field"><span>Record type</span><select name="kind" id="recordKind"></select></label><div id="formFields" class="form-grid"></div><div class="form-actions"><button class="button button-primary" type="submit">Save to Firestore</button><button class="button button-quiet" id="cancelEdit" type="button" hidden>Cancel edit</button></div></form></section>
-      <footer>Sample records are stored in the <code>${SAMPLE_ROOT}</code> Firestore namespace and are explicitly marked as samples.</footer>
+      <section class="panel" id="mapPanel" hidden><div class="panel-heading"><div><h2>Operations map</h2><p>Fictional dummy markers only. Routes, live GPS, and road hazard feeds are not connected.</p></div></div><div id="sampleMap" class="sample-map" aria-label="Map showing fictional dummy incidents and relief centres"></div></section>
+      <section class="panel" id="formPanel"><div class="panel-heading"><div><h2 id="formHeading">Add a dummy record</h2><p>Changes are saved to the restricted <code>${SAMPLE_ROOT}</code> Firestore workspace.</p></div></div><form id="recordForm"><input type="hidden" name="recordId"><label class="form-field"><span>Record type</span><select name="kind" id="recordKind"></select></label><div id="formFields" class="form-grid"></div><div class="form-actions"><button class="button button-primary" type="submit">Save record</button><button class="button button-quiet" id="cancelEdit" type="button" hidden>Cancel edit</button></div></form></section>
+      <footer>Changes stay in the <code>${SAMPLE_ROOT}</code> Firestore dummy-data workspace. Broadcasts and dispatch entries are not sent to real people or teams.</footer>
     </main>`;
   document.getElementById('seedButton').addEventListener('click', seedOrReset);
+  if (page === 'jkr' || page === 'staff') document.getElementById('seedButton').hidden = true;
   document.getElementById('signOutButton').addEventListener('click', async () => {
     try { await signOut(auth); location.replace('index.html'); }
     catch (error) { showError('Sign out failed', error); }
@@ -176,7 +205,7 @@ function renderShell() {
   document.getElementById('recordForm').addEventListener('submit', saveRecord);
   document.getElementById('cancelEdit').addEventListener('click', resetForm);
   if (page === 'audit') {
-    document.getElementById('recordsHelp').textContent = 'Entries are appended when a sample record is added, changed, or removed.';
+    document.getElementById('recordsHelp').textContent = 'Entries are appended when a dummy record is added, changed, or removed.';
     document.getElementById('formPanel').hidden = true;
   }
   const kindSelect = document.getElementById('recordKind');
@@ -216,69 +245,159 @@ function getVisibleRecords() {
 }
 
 function renderSummaries() {
-  const total = getVisibleRecords().length;
-  const pending = (state.data.incidents || []).filter(record => /review|pending/i.test(record.status || '')).length;
-  const openMissions = (state.data.dispatch || []).filter(record => !/complete|closed/i.test(record.status || '')).length;
+  const incidents = state.data.incidents || [];
+  const missions = state.data.dispatch || [];
+  const pending = incidents.filter(record => !/verified|reviewed|resolved|closed/i.test(record.status || '')).length;
+  const completed = missions.filter(record => /complete|closed|resolved/i.test(record.status || '')).length;
   const centres = state.data.centres || [];
   const occupancy = centres.reduce((sum, record) => sum + (Number(record.occupancy) || 0), 0);
   const values = [
-    ['Sample records', total],
-    ['Reports for review', pending],
-    ['Open sample missions', openMissions],
-    ['Sample centre occupancy', occupancy],
+    ['Reports awaiting review', pending],
+    ['People at dummy centres', occupancy],
+    ['Completed dummy rescues', completed],
+    ['Dummy relief centres', centres.length],
   ];
+  if (page === 'jkr') {
+    const roads = state.data.roads || [];
+    values.splice(0, values.length,
+      ['Roads marked closed', roads.filter(record => /closed|blocked/i.test(record.status || '')).length],
+      ['Flood reports', roads.filter(record => /flood/i.test(record.status || '')).length],
+      ['Road records', roads.length],
+      ['Training updates', roads.filter(record => record.isSampleData).length],
+    );
+  }
+  if (page === 'staff') {
+    const tasks = state.data.dispatch || [];
+    const openTasks = tasks.filter(record => !/complete|closed|resolved/i.test(record.status || '')).length;
+    values.splice(0, values.length,
+      ['Assigned sample tasks', openTasks],
+      ['People at dummy centres', occupancy],
+      ['Supply items', (state.data.supplies || []).length],
+      ['Relief centres', centres.length],
+    );
+  }
   document.getElementById('summaryGrid').innerHTML = values.map(([label, value]) =>
     `<article class="summary-card"><span>${esc(label)}</span><strong>${value}</strong></article>`).join('');
-  if (page === 'analytics') {
-    document.querySelector('.page-heading > div > p:last-child').textContent = 'Counts are calculated only from fictional Firestore sample records; they do not represent real-world activity.';
-  }
+  if (page === 'analytics') document.querySelector('.page-heading > div > p:last-child').textContent = 'Summary counts update from dummy records only. They do not represent live emergency activity.';
 }
 
 function renderRecords() {
   const records = getVisibleRecords();
   const query = document.getElementById('recordSearch').value.trim().toLowerCase();
   const filtered = records.filter(record => JSON.stringify(record).toLowerCase().includes(query));
-  document.getElementById('tableHead').innerHTML = '<tr><th>Type</th><th>Title</th><th>Status</th><th>Location</th><th>Sample details</th><th>Actions</th></tr>';
+  document.getElementById('tableHead').innerHTML = '<tr><th>Type</th><th>Title</th><th>Status</th><th>Location</th><th>Dummy details</th><th>Actions</th></tr>';
   document.getElementById('recordRows').innerHTML = filtered.length ? filtered.map(record => {
     const kind = kindForRecord(record);
     const details = [record.priority, record.team, record.people != null ? `${record.people} people` : '', record.quantity != null ? `Qty ${record.quantity}` : ''].filter(Boolean).join(' · ');
     const canEdit = kind !== 'audit';
-    return `<tr><td><span class="type-pill">${esc(kindLabel(kind))}</span></td><td><strong>${esc(record.title)}</strong><small>${esc(record.id)}</small></td><td>${esc(record.status || '—')}</td><td>${esc(record.location || '—')}</td><td>${esc(details || record.description || record.message || '—')}</td><td>${canEdit ? `<div class="row-actions"><button class="text-button" type="button" data-edit="${esc(record.id)}" data-kind="${esc(kind)}">Edit</button><button class="text-button danger" type="button" data-delete="${esc(record.id)}" data-kind="${esc(kind)}">Delete</button></div>` : '<span>Read only</span>'}</td></tr>`;
-  }).join('') : `<tr><td colspan="6" class="empty-state">${records.length ? 'No matching records.' : 'No records in Firestore yet. Use “Load / Reset sample data” to add the fictional starter set.'}</td></tr>`;
+    const workflowAction = kind === 'incidents' && !/verified|reviewed|resolved|closed/i.test(record.status || '')
+      ? `<button class="text-button" type="button" data-workflow-status="Verified (dummy)" data-id="${esc(record.id)}" data-kind="incidents">Verify</button>`
+      : kind === 'dispatch' && !/complete|closed|resolved/i.test(record.status || '')
+        ? `<button class="text-button" type="button" data-workflow-status="${/en route/i.test(record.status || '') ? 'Completed (dummy)' : 'En route (dummy)'}" data-id="${esc(record.id)}" data-kind="dispatch">${/en route/i.test(record.status || '') ? 'Complete task' : 'Accept task'}</button>`
+        : '';
+    return `<tr><td><span class="type-pill">${esc(kindLabel(kind))}</span></td><td><strong>${esc(record.title)}</strong><small>${esc(record.id)}</small></td><td>${esc(record.status || '—')}</td><td>${esc(record.location || '—')}</td><td>${esc(details || record.description || record.message || '—')}</td><td>${canEdit ? `<div class="row-actions">${workflowAction}<button class="text-button" type="button" data-edit="${esc(record.id)}" data-kind="${esc(kind)}">Edit</button><button class="text-button danger" type="button" data-delete="${esc(record.id)}" data-kind="${esc(kind)}">Delete</button></div>` : '<span>Read only</span>'}</td></tr>`;
+  }).join('') : `<tr><td colspan="6" class="empty-state">${records.length ? 'No matching records.' : 'No dummy records in Firestore yet. Use “Load / Reset dummy data” to add the fictional dummy set.'}</td></tr>`;
   document.querySelectorAll('[data-edit]').forEach(button => button.addEventListener('click', () => editRecord(button.dataset.kind, button.dataset.edit)));
   document.querySelectorAll('[data-delete]').forEach(button => button.addEventListener('click', () => removeRecord(button.dataset.kind, button.dataset.delete)));
+  document.querySelectorAll('[data-workflow-status]').forEach(button => button.addEventListener('click', () => updateWorkflowStatus(button.dataset.kind, button.dataset.id, button.dataset.workflowStatus)));
   renderMap();
 }
 
-function renderMap() {
+async function updateWorkflowStatus(kind, id, status) {
+  const record = (state.data[kind] || []).find(item => item.id === id);
+  if (!record || !confirm(`Set “${record.title}” to “${status}”? This changes dummy data only.`)) return;
+  try {
+    await runTransaction(db, async transaction => {
+      const target = recordRef(kind, id);
+      const current = await transaction.get(target);
+      if (!current.exists() || current.data().isSampleData !== true) {
+        throw new Error('Only dummy records can be changed from this workflow action.');
+      }
+      transaction.set(target, { ...current.data(), status, updatedAt: serverTimestamp() });
+      const auditRef = recordRef('audit', makeId());
+      transaction.set(auditRef, {
+        id: auditRef.id, kind: 'audit', title: `Status updated: ${record.title}`,
+        status: 'Recorded', location: record.location || '',
+        description: `Changed ${kind} status to ${status}`,
+        actorId: state.user.uid, isSampleData: true, sampleData: true,
+        sampleSetId: 'operator-entry', createdAt: serverTimestamp(),
+      });
+    });
+    showNotice(`Updated dummy record status to ${status}.`, 'success');
+  } catch (error) {
+    showError('Could not update workflow status', error);
+  }
+}
+
+async function renderMap() {
   const mapPanel = document.getElementById('mapPanel');
   if (page !== 'map') return;
+  const renderToken = ++state.mapRenderToken;
   mapPanel.hidden = false;
   const points = getVisibleRecords().filter(record => Number.isFinite(Number(record.lat)) && Number.isFinite(Number(record.lng)));
   const host = document.getElementById('sampleMap');
-  host.innerHTML = points.length
-    ? points.map(record => {
-      const x = Math.max(10, Math.min(90, 50 + (Number(record.lng) - 101.5183) * 500));
-      const y = Math.max(12, Math.min(84, 50 - (Number(record.lat) - 3.0738) * 500));
-      return `<div class="map-point" style="--x:${x}%;--y:${y}%"><span></span><strong>${esc(record.title)}</strong><small>${esc(record.location || 'Training area')}</small></div>`;
-    }).join('')
-    : '<p class="empty-state">No approximate sample coordinates are available. Load sample records to display fictional markers.</p>';
+  const { Map, Marker, NavigationControl, Popup, LngLatBounds } = await import('maplibre-gl');
+  if (renderToken !== state.mapRenderToken) return;
+  if (!state.map) {
+    host.innerHTML = '';
+    state.map = new Map({
+      container: host,
+      center: [101.5183, 3.0738],
+      zoom: 11,
+      style: {
+        version: 8,
+        sources: {
+          osm: {
+            type: 'raster',
+            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '© OpenStreetMap contributors',
+          },
+        },
+        layers: [{ id: 'osm', type: 'raster', source: 'osm' }],
+      },
+    });
+    state.map.addControl(new NavigationControl(), 'top-right');
+  }
+  state.markers.forEach(marker => marker.remove());
+  state.markers = points.map(record => {
+    const isCentre = record.kind === 'centres';
+    const marker = new Marker({ color: isCentre ? '#16866e' : '#c56b45' })
+      .setLngLat([Number(record.lng), Number(record.lat)])
+      .setPopup(new Popup({ offset: 18 }).setText(`${record.title || 'Prototype record'} · ${record.location || 'Training location'}`))
+      .addTo(state.map);
+    return marker;
+  });
+  if (points.length) {
+    const bounds = new LngLatBounds();
+    points.forEach(record => bounds.extend([Number(record.lng), Number(record.lat)]));
+    state.map.fitBounds(bounds, { padding: 64, maxZoom: 13, duration: 0 });
+  }
 }
 
-async function loadData() {
-  const kinds = new Set([...config.kinds, 'audit']);
-  const loaded = await Promise.all([...kinds].map(async kind => {
-    const snapshot = await getDocs(recordCollection(kind));
-    return [kind, snapshot.docs.map(item => ({ id: item.id, ...item.data() }))];
-  }));
-  state.data = Object.fromEntries(loaded);
-  const meta = await getDoc(doc(db, SAMPLE_ROOT, 'metadata'));
-  state.metadata = meta.exists() ? meta.data() : null;
-  renderSummaries();
-  renderRecords();
-  document.getElementById('seedButton').textContent = state.metadata?.sampleSetId
-    ? 'Load / Reset sample data' : 'Load sample data';
-  document.getElementById('pageNotice').hidden = true;
+function watchData() {
+  const kinds = page === 'jkr'
+    ? new Set(['roads'])
+    : page === 'staff'
+      ? new Set(['centres', 'supplies', 'dispatch'])
+    : new Set([...SEED_KINDS, ...config.kinds, 'audit']);
+  for (const kind of kinds) {
+    const stop = onSnapshot(recordCollection(kind), snapshot => {
+      state.data[kind] = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+      renderSummaries();
+      renderRecords();
+      document.getElementById('pageNotice').hidden = true;
+    }, error => showError(`Could not watch ${kind} records`, error));
+    state.subscriptions.push(stop);
+  }
+  if (page !== 'jkr' && page !== 'staff') {
+    const stopMetadata = onSnapshot(doc(db, SAMPLE_ROOT, 'metadata'), snapshot => {
+      state.metadata = snapshot.exists() ? snapshot.data() : null;
+      document.getElementById('seedButton').textContent = state.metadata?.sampleSetId
+        ? 'Load / Reset dummy data' : 'Load dummy data';
+    }, error => showError('Could not read dummy-data metadata', error));
+    state.subscriptions.push(stopMetadata);
+  }
 }
 
 function parseForm(form) {
@@ -328,8 +447,7 @@ async function saveRecord(event) {
     });
     saved = true;
     resetForm();
-    await loadData();
-    showNotice('Sample record saved to Firestore.', 'success');
+    showNotice('Dummy record saved. Connected dashboard views update automatically.', 'success');
   } catch (error) {
     showError(saved ? 'Record saved, but Firestore refresh failed' : 'Could not save record', error);
   }
@@ -343,7 +461,7 @@ function editRecord(kind, id) {
   form.elements.recordId.value = id;
   form.elements.kind.value = kind;
   updateFormFields(record);
-  document.getElementById('formHeading').textContent = 'Edit sample record';
+  document.getElementById('formHeading').textContent = 'Edit dummy record';
   document.getElementById('cancelEdit').hidden = false;
   document.getElementById('formPanel').scrollIntoView({ behavior: 'smooth' });
 }
@@ -352,14 +470,14 @@ function resetForm() {
   const form = document.getElementById('recordForm');
   form.reset();
   form.elements.recordId.value = '';
-  document.getElementById('formHeading').textContent = 'Add a sample record';
+  document.getElementById('formHeading').textContent = 'Add a dummy record';
   document.getElementById('cancelEdit').hidden = true;
   updateFormFields();
 }
 
 async function removeRecord(kind, id) {
   const record = (state.data[kind] || []).find(item => item.id === id);
-  if (!record || !confirm(`Delete the fictional sample record “${record.title}”? This does not affect records outside the sample workspace.`)) return;
+  if (!record || !confirm(`Delete the fictional dummy record “${record.title}”? This does not affect records outside the dummy workspace.`)) return;
   let deleted = false;
   try {
     await runTransaction(db, async transaction => {
@@ -376,8 +494,7 @@ async function removeRecord(kind, id) {
       });
     });
     deleted = true;
-    await loadData();
-    showNotice('Sample record deleted from Firestore.', 'success');
+    showNotice('Dummy record deleted. Connected dashboard views update automatically.', 'success');
   } catch (error) {
     showError(deleted ? 'Record deleted, but Firestore refresh failed' : 'Could not delete record', error);
   }
@@ -386,8 +503,8 @@ async function removeRecord(kind, id) {
 async function seedOrReset() {
   const hasSeed = Boolean(state.metadata?.sampleSetId);
   const prompt = hasSeed
-    ? 'Reset the fictional starter set? This deletes only the seed records listed in the sample metadata and creates a fresh set. Other sample entries and all records outside sampleOperations are preserved.'
-    : 'Load the fictional starter set into sampleOperations? Nothing will be sent publicly or dispatched. Existing records will not be overwritten.';
+    ? 'Reset the fictional dummy set? This deletes only the seed records listed in the dummy-data metadata and creates a fresh set. Other sample entries and all records outside sampleOperations are preserved.'
+    : 'Load the fictional dummy set into sampleOperations? Nothing will be sent publicly or dispatched. Existing records will not be overwritten.';
   if (!confirm(prompt)) return;
   const button = document.getElementById('seedButton');
   button.disabled = true;
@@ -412,11 +529,11 @@ async function seedOrReset() {
       const previous = metadataSnapshot.exists() ? metadataSnapshot.data() : null;
       if (previous && (
         previous.isSampleData !== true
-        || previous.schemaVersion !== SAMPLE_VERSION
+        || ![1, SAMPLE_VERSION].includes(previous.schemaVersion)
         || typeof previous.sampleSetId !== 'string'
         || !Array.isArray(previous.recordRefs)
       )) {
-        throw new Error('The sample metadata is not recognized. No existing sample workspace data was changed.');
+        throw new Error('The dummy-data metadata is not recognized. No existing dummy workspace data was changed.');
       }
       const previousRefs = (previous?.recordRefs || []).map(({ kind, id }) => recordRef(kind, id));
       const oldSnapshots = await Promise.all(previousRefs.map(reference => transaction.get(reference)));
@@ -424,7 +541,7 @@ async function seedOrReset() {
         const old = oldSnapshots[index];
         const expectedSet = previous.sampleSetId;
         if (old.exists() && (old.data().isSampleData !== true || old.data().sampleSetId !== expectedSet)) {
-          throw new Error('A seed record no longer matches its sample metadata. Reset stopped without deleting anything.');
+          throw new Error('A seed record no longer matches its dummy-data metadata. Reset stopped without deleting anything.');
         }
       }
       const freshRefs = newDocs.map(({ kind, id }) => recordRef(kind, id));
@@ -439,8 +556,7 @@ async function seedOrReset() {
       });
     });
     committed = true;
-    await loadData();
-    showNotice(hasSeed ? 'The fictional starter set was safely reset.' : 'Fictional sample records were loaded into Firestore.', 'success');
+    showNotice(hasSeed ? 'The dummy set was safely reset.' : 'Dummy records were loaded into the Firestore workspace.', 'success');
   } catch (error) {
     showError(committed ? 'Sample data was written, but Firestore refresh failed' : 'Sample data operation failed', error);
   }
@@ -459,8 +575,15 @@ async function start() {
     if (!user) { location.replace('index.html'); return; }
     const profileSnapshot = await getDoc(doc(db, 'users', user.uid));
     const profile = profileSnapshot.exists() ? profileSnapshot.data() : {};
-    if (profile.role !== 'super_admin' || profile.status !== 'active') {
-      showNotice('An active Super Admin profile is required. Sign in with an authorized account.', 'error');
+    const expectedRole = page === 'jkr' ? 'jkr_officer' : page === 'staff' ? 'relief_staff' : 'super_admin';
+    const authorized = profile.status === 'active'
+      && (profile.role === expectedRole || ((page === 'jkr' || page === 'staff') && profile.role === 'super_admin'));
+    if (!authorized) {
+      showNotice(page === 'jkr'
+        ? 'An active JKR officer profile is required. Super Admins can also open this workspace.'
+        : page === 'staff'
+          ? 'An active relief staff profile is required. Super Admins can also open this workspace.'
+          : 'An active Super Admin profile is required. Sign in with an authorized account.', 'error');
       await signOut(auth);
       location.replace('index.html');
       return;
@@ -468,7 +591,7 @@ async function start() {
     state.user = user;
     window.safeZoneAdministratorProfile = profile;
     onAuthStateChanged(auth, currentUser => { if (!currentUser) location.replace('index.html'); });
-    await loadData();
+    watchData();
   } catch (error) { showError('Could not load Firestore records', error); }
 }
 

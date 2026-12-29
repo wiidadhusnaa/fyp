@@ -1,64 +1,32 @@
-# FYP SafeZone Web App
+# Teduh web dashboard prototype
 
-## Start the site
+The current project focuses on the web experience first. The front pages are `/` for public users, `/login.html` for Super Admin sign-in, `/jkr-login.html` for JKR officer sign-in, and `/staff-login.html` for relief staff. Successful sign-in opens the corresponding `/dashboard.html`, `/jkr.html`, or `/staff.html` workspace.
 
-Run `npm start` in the project folder and keep the terminal open, then open
-<http://localhost:8080/>. The root page is the SafeZone sign-in page.
-After cloning, run `npm install` first.
+## Start
 
-## Project structure
+Run `npm install`, then `npm run dev` and open <http://localhost:8080/>.
 
-```text
-Webpage/
-├── index.html, dashboard.html, map.html, ...  # Page routes kept at root
-├── scripts/
-│   ├── pages/                                 # JavaScript for each page
-│   ├── shared/                                # Firebase, access guard, shared header
-│   └── tools/                                 # Firestore test page logic
-├── styles/
-│   ├── pages/                                 # Page-specific CSS
-│   └── shared/                                # Shared header and placeholder CSS
-├── tools/                                     # Developer utilities
-├── firestore.rules                            # Firestore security rules
-├── vite.config.mjs                            # Multi-page development/build entries
-└── package.json                               # npm scripts and dependencies
-```
+## Current prototype behavior
 
-The HTML files stay at the project root so existing links such as `/pps.html`
-and `/dashboard.html` keep working.
+- Firebase Authentication is used for staff sign-in. Super Admin routes require an active `super_admin` profile in `users/{uid}`. The JKR workspace accepts an active `jkr_officer` profile; the relief staff workspace accepts an active `relief_staff` profile. Super Admins can also open both.
+- Admin prototype records use the separate `sampleOperations` Firestore namespace. They are visibly labeled as fictional and update across open dashboard views through Firestore listeners. JKR officers can only access dummy road records and append audit entries. Relief staff can access dummy centre, supply, and dispatch records.
+- Incident status, dispatch status, centre and supply records can be edited in the admin workspace. Record changes create prototype audit entries.
+- Broadcast records are drafts in the admin prototype. No push notification is sent, no rescue team is dispatched, and no public mobile client is connected.
+- The operations map uses MapLibre and OpenStreetMap tiles to display approximate prototype coordinates. It does not provide live GPS, flood feeds, geocoding, or safe route calculations.
+- Public report previews are not transmitted or stored. The public page's centre status and capacity are illustrative.
 
-## Where to make changes
+## Backend direction
 
-| Change | Files |
-| --- | --- |
-| Sign-in page | `index.html`, `styles/pages/index.css`, `scripts/pages/index.js` |
-| Firebase setup and administrator access | `scripts/shared/firebase.js`, `scripts/shared/auth-guard.js` |
-| Shared workspace header | `scripts/shared/workspace-bar.js`, `styles/shared/workspace-bar.css` |
-| Dashboard | `dashboard.html`, `styles/pages/dashboard.css`, `scripts/pages/dashboard.js` |
-| Live map | `map.html`, `styles/pages/map.css`, `scripts/pages/map.js` |
-| Incident verification | `verification.html`, `styles/pages/verification.css`, `scripts/pages/verification.js` |
-| Rescue dispatch | `dispatch.html`, `styles/pages/dispatch.css`, `scripts/pages/dispatch.js` |
-| Emergency broadcasts | `broadcast.html`, `styles/pages/broadcast.css`, `scripts/pages/broadcast.js` |
-| PPS and staff monitor | `pps.html`, `styles/pages/pps.css`, `scripts/pages/pps.js` |
-| Analytics and reports | `analytics.html`, `scripts/pages/analytics.js` |
-| Audit logs | `audit.html`, `styles/pages/audit.css`, `scripts/pages/audit.js` |
-| Users and access | `users.html`, `styles/pages/users.css`, `scripts/pages/users.js` |
-| Firestore test page | `firestore-test.html`, `scripts/tools/firestore-test.js` |
-| Firestore security | `firestore.rules` |
+The proposal names both Supabase and Firebase in different sections. This web prototype currently uses Firebase Authentication and Cloud Firestore, matching the existing project setup and the proposal's Firestore data model. Supabase is not configured. The later mobile app should use the backend decision confirmed for the project and share the agreed data model with this web dashboard.
 
-Each page script imports shared Firebase/auth modules from `scripts/shared/`.
-Page styles that inherit the common SafeZone layout import
-`styles/pages/verification.css` from the same folder.
+## Main files
 
-## Live map
+- `index.html`: public Teduh landing page.
+- `login.html`, `scripts/pages/index.js`: administrator sign-in.
+- `dashboard.html`, `map.html`, `verification.html`, `dispatch.html`, `broadcast.html`, `pps.html`, `analytics.html`, `audit.html`, `users.html`, `jkr.html`, `staff.html`: web dashboard routes.
+- `scripts/shared/operations.js`: shared admin workflows and Firestore prototype data access.
+- `styles/shared/operations.css`: shared responsive dashboard styles.
+- `scripts/shared/firebase.js`: Firebase configuration.
+- `firestore.rules`: access rules for user profiles, connection checks, and the isolated sample namespace.
 
-The map uses MapLibre GL JS with OpenStreetMap raster tiles and needs no map API
-key. OpenStreetMap attribution is shown on the map. Do not bulk download tiles
-or use the public tile service for offline maps; use a suitable tile provider
-for a high-traffic production deployment.
-
-Current map records use approximate demo coordinates around Shah Alam. They are
-not live GPS locations. The route overlay is a visual path preview, not
-turn-by-turn directions.
-
-`alerts.html` redirects to the Emergency Broadcast page at `broadcast.html`.
+To enable role sign-in, create authenticated Firebase users and set `users/{uid}` to `{ role: "jkr_officer", status: "active" }` for JKR or `{ role: "relief_staff", status: "active" }` for relief staff, using a trusted admin workflow. Super Admin users need `{ role: "super_admin", status: "active" }`. Public users currently use the no-login public landing page; public account registration and report submission are not connected. Deploy the updated `firestore.rules` to Firebase before using Firestore prototype records. The mobile app is intentionally outside the current implementation scope.

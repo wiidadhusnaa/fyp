@@ -180,65 +180,6 @@ input:focus-visible {
 }
 
 
-/* Original Figma Artwork */
-
-.art-original {
-
-    position: absolute;
-    inset: 0;
-
-    display: none;
-
-}
-
-.artwork.loaded .art-original {
-    display: block;
-}
-
-.artwork.loaded .art-fallback {
-    display: none;
-}
-
-.art-original .art-base {
-
-    display: block;
-
-    position: absolute;
-    inset: 0;
-
-    width: 1440px;
-    height: 320px;
-
-}
-
-.art-original .art-curves {
-
-    position: absolute;
-
-    left: -484px;
-    top: -71px;
-
-    width: 2408px;
-    height: 830px;
-
-    mask-image:
-        url('../assets/fcdbb32e9e691404.svg');
-
-    mask-position: 484px 71px;
-    mask-repeat: no-repeat;
-    mask-size: 1440px 320px;
-
-}
-
-.art-curves img {
-
-    display: block;
-
-    width: 2408px;
-    height: 830px;
-
-}
-
 [data-theme="light"] .artwork {
     opacity: 0.08;
 }
@@ -329,6 +270,16 @@ input:focus-visible {
     font-weight: 700;
     line-height: 31px;
 
+}
+
+.login-brand-logo {
+    display: block;
+    width: 142px;
+    height: 74px;
+    padding: 3px;
+    border-radius: 7px;
+    background: #fff;
+    object-fit: contain;
 }
 
 .brand-caption {
