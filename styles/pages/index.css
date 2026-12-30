@@ -276,11 +276,13 @@ input:focus-visible {
     display: block;
     width: 142px;
     height: 74px;
-    padding: 3px;
-    border-radius: 7px;
-    background: #fff;
     object-fit: contain;
 }
+
+.login-brand-logo.logo-dark { display: none; }
+
+html[data-theme="dark"] .login-brand-logo.logo-light { display: none; }
+html[data-theme="dark"] .login-brand-logo.logo-dark { display: block; }
 
 .brand-caption {
 

@@ -1,0 +1,4 @@
+project_id = "qzkuaxjmgynmbwskihep"
+
+[functions.sync-jps]
+verify_jwt = false

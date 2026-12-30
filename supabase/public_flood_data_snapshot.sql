@@ -1,0 +1,2 @@
+-- Superseded by supabase/selangor_public_data_snapshot.sql.
+-- Use the Selangor-wide snapshot file for statewide JPS rainfall, river levels, and Selangor JKR road hazards.
